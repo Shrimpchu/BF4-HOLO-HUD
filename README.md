@@ -1,4 +1,4 @@
-# BF4 Holo HUD (`BF4-HUD-Antigravity`)
+# BF4 Holo HUD
 
 [中文](#中文说明) | [English](#english)
 
@@ -16,7 +16,7 @@
   - **动态跟随开关**：内置 `follow_motion`（「动态跟随角色」）选项，可切换随角色/武器运动的全息视角或静态屏幕锚定模式。
   - **外观与 CRT 调节**：提供九个数值滑块与两个独立 CRT 开关，可调节文字扫描速度与背景横纹数量。
 - **HellForge 测试移植 (`projects/BF4-HoloHUD-HellForge`)**：`0.1.0-test6`（HellForge 构建 25480438、SDK 16）
-- **第一人称伴侣**：
+- **兼容的第一人称Mod**：
   - `Helldiver-POV-BF4-F3`（MDL 版，F3 切换）
   - `Webbox-FPC-HellForge-BF4-F3`（HellForge 版，F3 切换）
 
@@ -28,8 +28,6 @@
 | --- | --- | --- |
 | `BF4-HoloHUD` | MDL3 dev.57、GUI API 1、Data Hub 0.6.6 | `BF4-HoloHUD-release1.1-dev57.zip` |
 | `BF4-HoloHUD-HellForge` | HellForge 构建 25480438、SDK 16、Bingus Shared Loader | `BF4-HoloHUD-HellForge-0.1.0-test6.zip` |
-| `Helldiver-POV-BF4-F3` | 可选 MDL 第一人称伴侣，F3 切换 | `Helldiver-POV-1.1.3-bf4.1-F3.zip` |
-| `Webbox-FPC-HellForge-BF4-F3` | 可选 HellForge 第一人称伴侣，F3 切换 | `Webbox-FPC-HellForge-1.0.347-bf4.1-F3.zip` |
 
 ### 快速开始（测试与构建）
 
@@ -70,7 +68,7 @@ A *Battlefield 4*-style holographic HUD mod workspace for *Helldivers 2*, featur
   - **Motion Toggle**: Includes a `follow_motion` («动态跟随角色») option to switch between dynamic character-following perspective and static screen-anchored mode.
   - **CRT & Visual Tuning**: Nine numeric sliders and two independent CRT toggles to customize scanline speed and background stripe density.
 - **HellForge Port (`projects/BF4-HoloHUD-HellForge`)**: `0.1.0-test6` (HellForge build 25480438, SDK 16)
-- **First-Person Companions**:
+- **Compatible First-Person Mods**:
   - `Helldiver-POV-BF4-F3` (MDL version, toggle with `F3`)
   - `Webbox-FPC-HellForge-BF4-F3` (HellForge version, toggle with `F3`)
 
@@ -82,8 +80,7 @@ Preview animation: [Offline CRT Preview](docs/BF4-HoloHUD-CRT.gif).
 | --- | --- | --- |
 | `BF4-HoloHUD` | MDL3 dev.57, GUI API 1, Data Hub 0.6.6 | `BF4-HoloHUD-release1.1-dev57.zip` |
 | `BF4-HoloHUD-HellForge` | HellForge build 25480438, SDK 16, Bingus Shared Loader | `BF4-HoloHUD-HellForge-0.1.0-test6.zip` |
-| `Helldiver-POV-BF4-F3` | Optional MDL first-person companion (`F3` toggle) | `Helldiver-POV-1.1.3-bf4.1-F3.zip` |
-| `Webbox-FPC-HellForge-BF4-F3` | Optional HellForge first-person companion (`F3` toggle) | `Webbox-FPC-HellForge-1.0.347-bf4.1-F3.zip` |
+
 
 ### Quick Start (Test & Build)
 
