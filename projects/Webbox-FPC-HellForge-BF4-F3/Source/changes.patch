@@ -1,0 +1,86 @@
+--- upstream.lua
++++ bf4-companion.lua
+@@ -1,8 +1,8 @@
+ -- HD2-Addon: mods/webbox/first_person_prototype
+--- First Person Camera 1.0.347. F6 is the default camera toggle.
++-- First Person Camera 1.0.347-bf4.1. F3 is the default camera toggle.
+ local G,S=_G,rawget(_G,'stingray')
+ if type(S)~='table' or rawget(G,'__webbox_first_person') then return end
+-local D={time=0,activations=0,forward=.12,right=0,up=.03};rawset(G,'__webbox_first_person',D)
++local D={time=0,activations=0,forward=.12,right=0,up=.03,bf4_hud={api=1,tick=0,active=false}};rawset(G,'__webbox_first_person',D)
+ -- Optional Chef API is used only for the original menu shortcut.
+ do local api=...;if type(api)~='table'then api=rawget(G,'chef')end;if type(api)=='table'and type(api.loader_version)=='string'and type(api.bind)=='function'then D.chef_api=api end end
+ local dir,file
+@@ -4603,6 +4603,7 @@
+  local tz=z+lb[3]*r+lb[6]*f+lb[9]*u
+  pulse.frame={x=x,y=y,z=z,tx=tx,ty=ty,tz=tz}
+  S.Camera.set_local_position(c,pulse.record.unit,S.Vector3(tx,ty,tz))
++ D.bf4_hud.active=true
+  -- Numeric write provenance, reused without allocating another table/frame.
+  local eye=pulse.last_written_eye
+  if not eye then eye={};pulse.last_written_eye=eye end
+@@ -5872,6 +5873,7 @@
+   V.view=p;V.world=world;V.kind=R.foot and 'foot'or 'driver'
+   p.frame={x=x,y=y,z=z,tx=tx,ty=ty,tz=tz}
+   S.Camera.set_local_position(c,p.record.unit,S.Vector3(tx,ty,tz))
++  D.bf4_hud.active=true
+   p.last_near=math.min(p.near,D.clip);S.Camera.set_near_range(c,p.last_near)
+   local base=S.Camera.vertical_fov(c)
+   if override and finite(base)and base>0 and base<3.14 then
+@@ -6194,7 +6196,7 @@
+  local ok,b=pcall(S.Keyboard.button,id)
+  return ok and(b==true or(type(b)=='number'and b>.5))or false
+ end
+-D.menu_key=D.chef_api and'f10'or'f9';D.toggle_key='f6';D.recovery_key='off';D.smooth_camera=false
++D.menu_key=D.chef_api and'f10'or'f9';D.toggle_key='f3';D.recovery_key='off';D.smooth_camera=false
+ local bound_name=nil
+ local panel={binding=nil,open=false,row=1,gui=nil,world=nil,signature=nil,failed=false,repeat_at=0}
+ local settings_rows={
+@@ -6211,7 +6213,7 @@
+  {}, -- retired alignment toggle; alignment is always enabled
+  {}, -- retired manual-distance slot; preserve other setting indices
+  {label='RESET ALL SETTINGS',reset=true},
+- {label='CAMERA TOGGLE KEY',key='toggle_key',binding=true,default='f6'},
++ {label='CAMERA TOGGLE KEY',key='toggle_key',binding=true,default='f3'},
+  {label='TERMINAL VIEW',key='terminal_first_person',default=false,on='FIRST PERSON',off='THIRD PERSON'},
+  {label='DYNAMIC AIM MODE',key='dynamic_aim',default=false},
+  {}, -- retired automatic-settings slot; preserve the remaining setting indices
+@@ -6600,6 +6602,7 @@
+   for _,name in ipairs({'forward','right','up','fov','fov_override'})do D[kind..'_'..name]=D[name]end
+  end
+ end
++if D.toggle_key=='f6' then D.toggle_key='f3' end
+ settings.seen=settings_signature();settings.saved=settings.seen
+ local function settings_tick(force)
+  if not settings_path then return end
+@@ -8280,6 +8283,7 @@
+  guard(tick,select(1,...));guard(sync_fov,'after Lua update');guard(write_pulse,'after update');if pulse then guard(hide_for_render,pulse)end;guard(hide_scope_visual);gear_visibility.safe('step',true);if D.armour_visibility then D.armour_visibility.safe('step',true)end;pcall(settings_tick,false);D.driver_view.safe('write');D.pickup_icons.safe('step');return unpack(r,1,r.n)
+ end)
+ rawset(G,'render',function(...)
++ D.bf4_hud.tick=D.bf4_hud.tick+1;D.bf4_hud.active=false
+  D.driver_view.safe('restore')
+  local previous_pulse=pulse
+  guard(context_guard);guard(D.resume_camera);guard(sync_fov,'before Lua render')
+@@ -8293,6 +8297,7 @@
+  guard(rehide_before_render,pulse)
+  gear_visibility.safe('step',false);if D.armour_visibility then D.armour_visibility.safe('step',false)end
+  D.driver_view.safe('write')
++ D.bf4_hud.active=(pulse and pulse.frame~=nil)or(D.driver_view and D.driver_view.view~=nil)or false
+  local r={n=0};if type(render)=='function'then r=pack(render(...))end
+  D.driver_view.safe('restore')
+  guard(remove_frame,pulse,true)
+@@ -8300,12 +8305,13 @@
+  guard(write_pulse,'after render');if pulse then guard(hide_for_render,pulse)end;guard(hide_scope_visual);gear_visibility.safe('step',false);if D.armour_visibility then D.armour_visibility.safe('step',false)end;D.driver_view.safe('write');D.pickup_icons.safe('draw');panel_safe_draw();return unpack(r,1,r.n)
+ end)
+ rawset(G,'shutdown',function(...)
++ D.bf4_hud.active=false
+  D.driver_view.safe('restore')
+  gear_visibility.safe('restore');if D.armour_visibility then D.armour_visibility.safe('restore')end;pcall(settings_tick,true);panel_release();D.pickup_icons.safe('clear');pcall(restore,'shutdown');disabled=true; 
+  if file then pcall(file.close,file);file=nil end
+  if type(shutdown)=='function'then return shutdown(...)end
+ end)
+-log('BOOT First Person Camera 1.0.347')
++log('BOOT First Person Camera 1.0.347-bf4.1')
+ 
+ 
+ 

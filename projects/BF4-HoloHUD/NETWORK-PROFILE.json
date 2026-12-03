@@ -1,0 +1,1764 @@
+{
+  "game_build": "26568081",
+  "previous_build": "26251122",
+  "type_count": 350,
+  "all_type_ids_unique": true,
+  "all_required_field_ids_present": true,
+  "network_resource_id": "9804ff263146ea3d",
+  "network_resource_type": "3b1fa9e8f6bac374",
+  "network_resource_sha256": "1c49360016a54b682cc3604a9fb10aef4d97a189529a4c485d92454102ffebed",
+  "method": "Read current DSAR/DSAA resource, locate unique type records, validate field array counts and required IDs. Runtime type/field/owner checks remain required.",
+  "types": [
+    {
+      "id": "0162dd9e",
+      "roles": "cfmnqruxy",
+      "field_count": 47
+    },
+    {
+      "id": "01dcb81f",
+      "roles": "cflmqrxy",
+      "field_count": 27
+    },
+    {
+      "id": "04645757",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "06887ef8",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "06b58c5d",
+      "roles": "cflmqrxy",
+      "field_count": 41
+    },
+    {
+      "id": "0b9762b2",
+      "roles": "fkntuxy",
+      "field_count": 19
+    },
+    {
+      "id": "0df6deff",
+      "roles": "cfjklmnqruxy",
+      "field_count": 24
+    },
+    {
+      "id": "0fab788f",
+      "roles": "fghlmoxy",
+      "field_count": 10
+    },
+    {
+      "id": "0fe87029",
+      "roles": "cflmnrtuxy",
+      "field_count": 20
+    },
+    {
+      "id": "104184f7",
+      "roles": "cfklmnrtuxy",
+      "field_count": 24
+    },
+    {
+      "id": "108163bf",
+      "roles": "cflmqrxy",
+      "field_count": 46
+    },
+    {
+      "id": "11167bfa",
+      "roles": "cflmnqrtuxy",
+      "field_count": 19
+    },
+    {
+      "id": "11b34d0d",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "11d8c98b",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "1220e497",
+      "roles": "cflmnqrtuxy",
+      "field_count": 22
+    },
+    {
+      "id": "12962fc2",
+      "roles": "cfklmqrxy",
+      "field_count": 19
+    },
+    {
+      "id": "1387c1da",
+      "roles": "cfmnqruxy",
+      "field_count": 24
+    },
+    {
+      "id": "13a71430",
+      "roles": "cfmnqruxy",
+      "field_count": 45
+    },
+    {
+      "id": "14c9c273",
+      "roles": "cfmnruxy",
+      "field_count": 39
+    },
+    {
+      "id": "15ae0889",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "15f1a9f0",
+      "roles": "fjklntuxy",
+      "field_count": 22
+    },
+    {
+      "id": "16425925",
+      "roles": "abcflnpqstuxy",
+      "field_count": 24
+    },
+    {
+      "id": "17783758",
+      "roles": "fghjkmnoqtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "17b02218",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "17db8107",
+      "roles": "cfjklmqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "193ffddf",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "1962a5a9",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "1cb22371",
+      "roles": "cfmqrtxy",
+      "field_count": 83
+    },
+    {
+      "id": "1cf134a2",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "1d3b01d7",
+      "roles": "cflmnqrtuxy",
+      "field_count": 22
+    },
+    {
+      "id": "1d568224",
+      "roles": "cfmruxy",
+      "field_count": 28
+    },
+    {
+      "id": "1eabc11a",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "1f3765c1",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "1fffb81f",
+      "roles": "cfjklmnqruxy",
+      "field_count": 24
+    },
+    {
+      "id": "2166c7a1",
+      "roles": "cflmnrtuxy",
+      "field_count": 20
+    },
+    {
+      "id": "21ce6db8",
+      "roles": "cfmnqrxy",
+      "field_count": 17
+    },
+    {
+      "id": "21ef3f7d",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "228e0659",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "22929ccb",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "2345fac7",
+      "roles": "fghlmoxy",
+      "field_count": 10
+    },
+    {
+      "id": "2363e364",
+      "roles": "cfmnqruxy",
+      "field_count": 45
+    },
+    {
+      "id": "240cc071",
+      "roles": "cfmruxy",
+      "field_count": 33
+    },
+    {
+      "id": "2596fa0a",
+      "roles": "cfmnruxy",
+      "field_count": 42
+    },
+    {
+      "id": "2605e68d",
+      "roles": "cflmnqrtuxy",
+      "field_count": 22
+    },
+    {
+      "id": "26acc614",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "2ac9b588",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "2b651283",
+      "roles": "fkntx",
+      "field_count": 26
+    },
+    {
+      "id": "2cc09a42",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "2ce3f1c2",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "2cef5e3b",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "2d552a28",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "2d6a81f7",
+      "roles": "cflmrtxy",
+      "field_count": 13
+    },
+    {
+      "id": "2ddd091d",
+      "roles": "cfjklmnrtuxy",
+      "field_count": 25
+    },
+    {
+      "id": "2df95dfe",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "2f027b59",
+      "roles": "fknuxy",
+      "field_count": 34
+    },
+    {
+      "id": "2fad831f",
+      "roles": "cfmqrtxy",
+      "field_count": 85
+    },
+    {
+      "id": "30294946",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "303d2220",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "30b55bbc",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "311cd513",
+      "roles": "cfmqrxy",
+      "field_count": 11
+    },
+    {
+      "id": "314a1bf5",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "3219a457",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "3244dc49",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "32fba243",
+      "roles": "abcfjklnpqstuxy",
+      "field_count": 29
+    },
+    {
+      "id": "33a9a66c",
+      "roles": "fklntuxy",
+      "field_count": 21
+    },
+    {
+      "id": "3416fff4",
+      "roles": "cfmnqruxy",
+      "field_count": 45
+    },
+    {
+      "id": "3478da46",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "35fba577",
+      "roles": "cflmqrtxy",
+      "field_count": 19
+    },
+    {
+      "id": "3622f8dc",
+      "roles": "fghklmnoqtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "362577f7",
+      "roles": "abcflnpqstuxy",
+      "field_count": 24
+    },
+    {
+      "id": "366d3622",
+      "roles": "fghjkmnoqtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "36d20472",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "36fcbd00",
+      "roles": "cflmnqrtuxy",
+      "field_count": 22
+    },
+    {
+      "id": "380e3e45",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "384511d9",
+      "roles": "cflmrxy",
+      "field_count": 10
+    },
+    {
+      "id": "396381a9",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "3ae02f80",
+      "roles": "cfmnruxy",
+      "field_count": 43
+    },
+    {
+      "id": "3b60cae4",
+      "roles": "abcflnpqstuxy",
+      "field_count": 24
+    },
+    {
+      "id": "3b718900",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "3bd04c18",
+      "roles": "cfkmnqruxy",
+      "field_count": 42
+    },
+    {
+      "id": "3bf357e5",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "3c3cec57",
+      "roles": "cfmrtxy",
+      "field_count": 87
+    },
+    {
+      "id": "3c709c50",
+      "roles": "cfmnqruxy",
+      "field_count": 46
+    },
+    {
+      "id": "3cb2f6ef",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "3d538455",
+      "roles": "cfjkmnqrtuvwxyz",
+      "field_count": 37
+    },
+    {
+      "id": "3d7ed060",
+      "roles": "cfjklmqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "3e51c09b",
+      "roles": "cflmnqrtuxy",
+      "field_count": 22
+    },
+    {
+      "id": "3f87a7e8",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "3fa67f3a",
+      "roles": "cflmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "3fcc00c4",
+      "roles": "cflmnqruxy",
+      "field_count": 23
+    },
+    {
+      "id": "4091a284",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "41de83ec",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "428b28d4",
+      "roles": "fghlmoxy",
+      "field_count": 30
+    },
+    {
+      "id": "42a6b5ba",
+      "roles": "fghklmnotuxy",
+      "field_count": 24
+    },
+    {
+      "id": "4321fb69",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "437d9eed",
+      "roles": "abcflnpqstuxy",
+      "field_count": 24
+    },
+    {
+      "id": "43f3fd0a",
+      "roles": "fghlmoxy",
+      "field_count": 43
+    },
+    {
+      "id": "43f7d548",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "447bac84",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "46b64e6c",
+      "roles": "cflmqrxy",
+      "field_count": 41
+    },
+    {
+      "id": "479c3dc3",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "47caeb33",
+      "roles": "cflmrxy",
+      "field_count": 29
+    },
+    {
+      "id": "48643cfd",
+      "roles": "fkntuxy",
+      "field_count": 19
+    },
+    {
+      "id": "4953af80",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "4a6da2f4",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "4bef0443",
+      "roles": "fghlmoxy",
+      "field_count": 43
+    },
+    {
+      "id": "4c0b5b68",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "4c9d9517",
+      "roles": "cflmqrxy",
+      "field_count": 23
+    },
+    {
+      "id": "4daea8e1",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "4e64c4dc",
+      "roles": "cfmnqruxy",
+      "field_count": 37
+    },
+    {
+      "id": "4e87d68d",
+      "roles": "fghlmnoqtuxy",
+      "field_count": 23
+    },
+    {
+      "id": "4ee55ac0",
+      "roles": "cfmqrtxy",
+      "field_count": 83
+    },
+    {
+      "id": "4f57a016",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "5198e974",
+      "roles": "cflmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "521229d8",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "530e19df",
+      "roles": "cfklmnrtuxy",
+      "field_count": 24
+    },
+    {
+      "id": "532cf6bd",
+      "roles": "cfmrtxy",
+      "field_count": 87
+    },
+    {
+      "id": "5590232e",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "55b5b982",
+      "roles": "cflmqrxy",
+      "field_count": 41
+    },
+    {
+      "id": "5652ed49",
+      "roles": "cfmqrtxy",
+      "field_count": 88
+    },
+    {
+      "id": "56c0a062",
+      "roles": "abcflnpqstuxy",
+      "field_count": 24
+    },
+    {
+      "id": "56c65009",
+      "roles": "cflmnqrxy",
+      "field_count": 28
+    },
+    {
+      "id": "56e55184",
+      "roles": "cflmnqrtuxy",
+      "field_count": 22
+    },
+    {
+      "id": "57079738",
+      "roles": "fkntuxy",
+      "field_count": 20
+    },
+    {
+      "id": "576582ee",
+      "roles": "cfmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "589b3518",
+      "roles": "cfmqrxy",
+      "field_count": 11
+    },
+    {
+      "id": "58cd3b3d",
+      "roles": "fghlmoxy",
+      "field_count": 10
+    },
+    {
+      "id": "5ada6b71",
+      "roles": "fghklmnotuxy",
+      "field_count": 24
+    },
+    {
+      "id": "5b4312d0",
+      "roles": "cflmqrxy",
+      "field_count": 18
+    },
+    {
+      "id": "5c813e43",
+      "roles": "fkntuxy",
+      "field_count": 29
+    },
+    {
+      "id": "5e0cd6f6",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "5f3517bf",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "5f498a97",
+      "roles": "fghlmoxy",
+      "field_count": 10
+    },
+    {
+      "id": "603f3825",
+      "roles": "cfkmnqrtxy",
+      "field_count": 20
+    },
+    {
+      "id": "60cac78a",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "60f45420",
+      "roles": "cflmnqruxy",
+      "field_count": 30
+    },
+    {
+      "id": "61e573c5",
+      "roles": "cflmnqrtuxy",
+      "field_count": 19
+    },
+    {
+      "id": "656d507b",
+      "roles": "cfjklmnqrtuwxyz",
+      "field_count": 35
+    },
+    {
+      "id": "66247907",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "66d1da14",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "66f5d393",
+      "roles": "cfjlmnruxy",
+      "field_count": 18
+    },
+    {
+      "id": "671c9d10",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "674b88a9",
+      "roles": "cfmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "6876b30a",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "69971ef9",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "6b2c3bed",
+      "roles": "abcfjklnpstuxy",
+      "field_count": 26
+    },
+    {
+      "id": "6b47e064",
+      "roles": "fjklnqtuxy",
+      "field_count": 24
+    },
+    {
+      "id": "6ba62b83",
+      "roles": "cflmqrxy",
+      "field_count": 46
+    },
+    {
+      "id": "6c26a65d",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "6c558aa5",
+      "roles": "abcflnpqstuxy",
+      "field_count": 24
+    },
+    {
+      "id": "6cc38f79",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "6d3f8345",
+      "roles": "cfmnqruxy",
+      "field_count": 38
+    },
+    {
+      "id": "6d745627",
+      "roles": "cflmnqruxy",
+      "field_count": 38
+    },
+    {
+      "id": "6ec2a850",
+      "roles": "cfjkmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "6ee7730f",
+      "roles": "cfmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "6f536276",
+      "roles": "fklntuxy",
+      "field_count": 20
+    },
+    {
+      "id": "7405f976",
+      "roles": "cfmqrtxy",
+      "field_count": 83
+    },
+    {
+      "id": "74a83b1a",
+      "roles": "cflmqrtxy",
+      "field_count": 42
+    },
+    {
+      "id": "7559f271",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "756a4e4d",
+      "roles": "cfklmnrtuxy",
+      "field_count": 23
+    },
+    {
+      "id": "76120872",
+      "roles": "cfklmnrtuxy",
+      "field_count": 24
+    },
+    {
+      "id": "76b81cf6",
+      "roles": "cfmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "792fcf7d",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "7b32b291",
+      "roles": "cflmrxy",
+      "field_count": 10
+    },
+    {
+      "id": "7ba2fa73",
+      "roles": "cflmqrxy",
+      "field_count": 17
+    },
+    {
+      "id": "7bfb2e06",
+      "roles": "abcfjklnpqstuxy",
+      "field_count": 29
+    },
+    {
+      "id": "7dce85e3",
+      "roles": "fghklmnotuxy",
+      "field_count": 24
+    },
+    {
+      "id": "7ea9ed9a",
+      "roles": "cfjklmqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "82a8d3c2",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "83d1036e",
+      "roles": "cfjklmnqrtuwxyz",
+      "field_count": 35
+    },
+    {
+      "id": "8583e435",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "8653fcbb",
+      "roles": "cflmnqrxy",
+      "field_count": 23
+    },
+    {
+      "id": "866289c6",
+      "roles": "cfmqrtxy",
+      "field_count": 88
+    },
+    {
+      "id": "86709cb9",
+      "roles": "cfklmnrtuxy",
+      "field_count": 24
+    },
+    {
+      "id": "8696c4f0",
+      "roles": "fkntuxy",
+      "field_count": 19
+    },
+    {
+      "id": "8a3c6fee",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "8af9104d",
+      "roles": "cflmqrxy",
+      "field_count": 37
+    },
+    {
+      "id": "8b35c29b",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "8c0aee6e",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "8c9c57bd",
+      "roles": "cfmqrxy",
+      "field_count": 22
+    },
+    {
+      "id": "8e49803f",
+      "roles": "cfmqrxy",
+      "field_count": 11
+    },
+    {
+      "id": "8ed281fe",
+      "roles": "cflmqrxy",
+      "field_count": 46
+    },
+    {
+      "id": "8f7838eb",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "8fcdd35c",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "903649ec",
+      "roles": "fjkntuxy",
+      "field_count": 21
+    },
+    {
+      "id": "90e6bc26",
+      "roles": "cflmqrxy",
+      "field_count": 27
+    },
+    {
+      "id": "910092f7",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "913cc553",
+      "roles": "fjkntuvxy",
+      "field_count": 23
+    },
+    {
+      "id": "91fafc27",
+      "roles": "cfklmnrtuxy",
+      "field_count": 24
+    },
+    {
+      "id": "93e5c833",
+      "roles": "cflmqrxy",
+      "field_count": 41
+    },
+    {
+      "id": "942a0601",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "947ed108",
+      "roles": "cfkmnrxy",
+      "field_count": 37
+    },
+    {
+      "id": "95c5dc52",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "960653cb",
+      "roles": "fghklmnoqtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "967a3fed",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "96c78961",
+      "roles": "fghjkmnotuxy",
+      "field_count": 31
+    },
+    {
+      "id": "96c8cffd",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "985c00c1",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "986600d1",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "992ff297",
+      "roles": "cfkmnqrxy",
+      "field_count": 39
+    },
+    {
+      "id": "9a109898",
+      "roles": "cflmqrtxy",
+      "field_count": 15
+    },
+    {
+      "id": "9a57488b",
+      "roles": "cflmqrtxy",
+      "field_count": 27
+    },
+    {
+      "id": "9b692603",
+      "roles": "cfmqrxy",
+      "field_count": 22
+    },
+    {
+      "id": "9c06f074",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "9c2493bb",
+      "roles": "cflmqrxy",
+      "field_count": 41
+    },
+    {
+      "id": "9c2e7f43",
+      "roles": "cfjkmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "9c6e0012",
+      "roles": "cflmqrtxy",
+      "field_count": 15
+    },
+    {
+      "id": "9ca7fac8",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "9ce82ac5",
+      "roles": "fghklmoqtuxy",
+      "field_count": 42
+    },
+    {
+      "id": "9d474323",
+      "roles": "fghmnouxy",
+      "field_count": 43
+    },
+    {
+      "id": "9df87863",
+      "roles": "cfmnqrwxyz",
+      "field_count": 33
+    },
+    {
+      "id": "9e18f0cf",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "9f16a5a2",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "9f489d46",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "9f76be2f",
+      "roles": "cfmrxy",
+      "field_count": 47
+    },
+    {
+      "id": "9fdd94c0",
+      "roles": "cfmnqruxy",
+      "field_count": 45
+    },
+    {
+      "id": "a0c664de",
+      "roles": "cflmqrxy",
+      "field_count": 41
+    },
+    {
+      "id": "a1b9967a",
+      "roles": "cflmqrxy",
+      "field_count": 15
+    },
+    {
+      "id": "a2154c5f",
+      "roles": "cflmqrxy",
+      "field_count": 33
+    },
+    {
+      "id": "a261d7f0",
+      "roles": "cfmqrtxy",
+      "field_count": 88
+    },
+    {
+      "id": "a37f0894",
+      "roles": "cfmnqruxy",
+      "field_count": 45
+    },
+    {
+      "id": "a3d75b9c",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "a41ddfcd",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "a4eff4fa",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "a5f78db3",
+      "roles": "fghlmoxy",
+      "field_count": 10
+    },
+    {
+      "id": "a5fa507c",
+      "roles": "cflmqrtxy",
+      "field_count": 39
+    },
+    {
+      "id": "a6445802",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "a6e06a41",
+      "roles": "fkntuxy",
+      "field_count": 19
+    },
+    {
+      "id": "a7bf4a1a",
+      "roles": "cflmqrxy",
+      "field_count": 32
+    },
+    {
+      "id": "a85c14c9",
+      "roles": "cflmrtxy",
+      "field_count": 13
+    },
+    {
+      "id": "a8a3d145",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "a9e88c96",
+      "roles": "fghjkmnotuxy",
+      "field_count": 24
+    },
+    {
+      "id": "ab38cade",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "ac1eb0d8",
+      "roles": "cflmqrtxy",
+      "field_count": 27
+    },
+    {
+      "id": "ac5e38f5",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "aca39ec2",
+      "roles": "cflmnqrtuxy",
+      "field_count": 19
+    },
+    {
+      "id": "aca565f4",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "b00e2017",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "b2bfd847",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "b30f446f",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "b3246bb7",
+      "roles": "fjklnqtuxy",
+      "field_count": 25
+    },
+    {
+      "id": "b4a17af7",
+      "roles": "fjkntuxy",
+      "field_count": 21
+    },
+    {
+      "id": "b4ac0dfa",
+      "roles": "abcflnpqstuxy",
+      "field_count": 24
+    },
+    {
+      "id": "b551b138",
+      "roles": "cfmnqruxy",
+      "field_count": 46
+    },
+    {
+      "id": "b5de6995",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "b697955d",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "b72b1558",
+      "roles": "cfmqrxy",
+      "field_count": 11
+    },
+    {
+      "id": "b747653b",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "b770b0ae",
+      "roles": "cfmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "b7e3b4ba",
+      "roles": "cfmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "ba161726",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "baaf62c6",
+      "roles": "cflmqrtxy",
+      "field_count": 15
+    },
+    {
+      "id": "bb06e598",
+      "roles": "cflmqrxy",
+      "field_count": 19
+    },
+    {
+      "id": "bbdb37fc",
+      "roles": "cflmqrtxy",
+      "field_count": 19
+    },
+    {
+      "id": "bd5f17dd",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "be95e875",
+      "roles": "cfmnqruxy",
+      "field_count": 45
+    },
+    {
+      "id": "be9b793e",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "bf35608c",
+      "roles": "cfkmnqruxy",
+      "field_count": 42
+    },
+    {
+      "id": "c0e5aa7f",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "c0ff5282",
+      "roles": "cfjkmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "c12ff9b6",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "c198eb1f",
+      "roles": "cflmqrxy",
+      "field_count": 41
+    },
+    {
+      "id": "c1a7efde",
+      "roles": "cflmqrxy",
+      "field_count": 28
+    },
+    {
+      "id": "c3457794",
+      "roles": "cfjklmqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "c4235b66",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "c59a82aa",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "c7448f32",
+      "roles": "fkntuxy",
+      "field_count": 19
+    },
+    {
+      "id": "c7dfd9eb",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "c920c2d3",
+      "roles": "cfklmnqrtuwxyz",
+      "field_count": 34
+    },
+    {
+      "id": "cb5e2fe5",
+      "roles": "cfmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "cbb08197",
+      "roles": "abcflnpqsuxy",
+      "field_count": 27
+    },
+    {
+      "id": "cbb5137e",
+      "roles": "fjkntuxy",
+      "field_count": 20
+    },
+    {
+      "id": "cbbe1757",
+      "roles": "cflmqrxy",
+      "field_count": 46
+    },
+    {
+      "id": "cd0e4b4a",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "ce49e408",
+      "roles": "cflmqrxy",
+      "field_count": 41
+    },
+    {
+      "id": "cf8a216f",
+      "roles": "cfmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "cfaa9ddc",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "cffb9569",
+      "roles": "cflmqrxy",
+      "field_count": 46
+    },
+    {
+      "id": "d100e0c8",
+      "roles": "fghjklmnotuxy",
+      "field_count": 25
+    },
+    {
+      "id": "d17fa690",
+      "roles": "fghlmoxy",
+      "field_count": 30
+    },
+    {
+      "id": "d372022f",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "d37ac78d",
+      "roles": "cflmrxy",
+      "field_count": 10
+    },
+    {
+      "id": "d3c9a08c",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "d496b132",
+      "roles": "fghklmnoqtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "d5e0448b",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "d724a2f9",
+      "roles": "cfjkmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "d7b78574",
+      "roles": "cflmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "d96a6ff6",
+      "roles": "cfmqrxy",
+      "field_count": 11
+    },
+    {
+      "id": "da0f356e",
+      "roles": "abcflnpqstuxy",
+      "field_count": 24
+    },
+    {
+      "id": "dab37dc8",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "db3250ac",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "dc85eae0",
+      "roles": "cflmrtxy",
+      "field_count": 13
+    },
+    {
+      "id": "dd0943b3",
+      "roles": "fghlmoxy",
+      "field_count": 30
+    },
+    {
+      "id": "dd7fc64f",
+      "roles": "fkntuxy",
+      "field_count": 19
+    },
+    {
+      "id": "dd9f1091",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "de4a23b1",
+      "roles": "cflmqrxy",
+      "field_count": 32
+    },
+    {
+      "id": "def25ee4",
+      "roles": "cfjklmnrtuxy",
+      "field_count": 25
+    },
+    {
+      "id": "e1f10066",
+      "roles": "abcfjklnpqstuxy",
+      "field_count": 29
+    },
+    {
+      "id": "e2ab08d5",
+      "roles": "cfmqrtxy",
+      "field_count": 93
+    },
+    {
+      "id": "e3d29b1f",
+      "roles": "fghklmnotuxy",
+      "field_count": 28
+    },
+    {
+      "id": "e4016fc8",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "e42d5902",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "e44d791e",
+      "roles": "cflmqruxy",
+      "field_count": 29
+    },
+    {
+      "id": "e45066e4",
+      "roles": "cflmrtxy",
+      "field_count": 13
+    },
+    {
+      "id": "e645b6ee",
+      "roles": "cfjklmnqrtuxy",
+      "field_count": 27
+    },
+    {
+      "id": "e6adb635",
+      "roles": "cflmrtxy",
+      "field_count": 13
+    },
+    {
+      "id": "e867d2a4",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "e8e363c2",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "e8fbaa5a",
+      "roles": "cflmqruxy",
+      "field_count": 29
+    },
+    {
+      "id": "e92f56ed",
+      "roles": "cflmqrwxyz",
+      "field_count": 20
+    },
+    {
+      "id": "ea366586",
+      "roles": "cflmqrxy",
+      "field_count": 37
+    },
+    {
+      "id": "eb38d34e",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "eb621141",
+      "roles": "cfmqrtxy",
+      "field_count": 99
+    },
+    {
+      "id": "ec516bbd",
+      "roles": "cfmnqruxy",
+      "field_count": 45
+    },
+    {
+      "id": "ee956607",
+      "roles": "cfkmnqrxy",
+      "field_count": 39
+    },
+    {
+      "id": "eed3b279",
+      "roles": "cflmnqrtuxy",
+      "field_count": 19
+    },
+    {
+      "id": "ef108792",
+      "roles": "cfmnqruxy",
+      "field_count": 46
+    },
+    {
+      "id": "ef423da7",
+      "roles": "cflmqrxy",
+      "field_count": 46
+    },
+    {
+      "id": "efa02c2f",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "f0aa3287",
+      "roles": "cfmqrxy",
+      "field_count": 11
+    },
+    {
+      "id": "f18d75e5",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "f1dbc135",
+      "roles": "cfkmnqruxy",
+      "field_count": 41
+    },
+    {
+      "id": "f2c595ea",
+      "roles": "cfjklmnrtuxy",
+      "field_count": 24
+    },
+    {
+      "id": "f3108c72",
+      "roles": "cflmqrxy",
+      "field_count": 32
+    },
+    {
+      "id": "f3d3ab0e",
+      "roles": "cfmnrxy",
+      "field_count": 34
+    },
+    {
+      "id": "f47c41c8",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "f53d4725",
+      "roles": "cfmnqruxy",
+      "field_count": 45
+    },
+    {
+      "id": "f5ff8d80",
+      "roles": "fghlmoxy",
+      "field_count": 10
+    },
+    {
+      "id": "f697c0ce",
+      "roles": "cfmqrxy",
+      "field_count": 21
+    },
+    {
+      "id": "f6e0573f",
+      "roles": "cflmnqrxy",
+      "field_count": 27
+    },
+    {
+      "id": "f7335279",
+      "roles": "fghlmoxy",
+      "field_count": 43
+    },
+    {
+      "id": "f84e3448",
+      "roles": "cflmqrxy",
+      "field_count": 44
+    },
+    {
+      "id": "f8508b98",
+      "roles": "cfmnrxy",
+      "field_count": 20
+    },
+    {
+      "id": "f867203c",
+      "roles": "cflmnrxy",
+      "field_count": 11
+    },
+    {
+      "id": "f86855c2",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "f8b4b238",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "f94a73b3",
+      "roles": "cflmnqrtuxy",
+      "field_count": 22
+    },
+    {
+      "id": "fa6ddf17",
+      "roles": "cflmqrxy",
+      "field_count": 46
+    },
+    {
+      "id": "fb8c4465",
+      "roles": "fghkmnoxy",
+      "field_count": 37
+    },
+    {
+      "id": "fbc7f2e1",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "fbd58864",
+      "roles": "cfmnqrtxy",
+      "field_count": 35
+    },
+    {
+      "id": "fc1ece86",
+      "roles": "abcfklnpqstuxy",
+      "field_count": 28
+    },
+    {
+      "id": "fd115815",
+      "roles": "cfmqrtxy",
+      "field_count": 83
+    },
+    {
+      "id": "fd585726",
+      "roles": "cfklmnqrtuwxyz",
+      "field_count": 35
+    },
+    {
+      "id": "fde8ab3d",
+      "roles": "fghklmoqtuxy",
+      "field_count": 40
+    },
+    {
+      "id": "fe07a595",
+      "roles": "cfmqrtxy",
+      "field_count": 83
+    },
+    {
+      "id": "fe3cf398",
+      "roles": "cflmqrxy",
+      "field_count": 12
+    },
+    {
+      "id": "fe760204",
+      "roles": "cfklmnqrtuxy",
+      "field_count": 26
+    },
+    {
+      "id": "feae4480",
+      "roles": "fghlmnotuxy",
+      "field_count": 20
+    },
+    {
+      "id": "ff1a600e",
+      "roles": "cflmrtxy",
+      "field_count": 13
+    }
+  ],
+  "scope": "HUD supplemental network field map only; does not supply native memory profiles for HD2 Data Hub."
+}

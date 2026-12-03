@@ -1,0 +1,55 @@
+{
+  "version": "0.1.0-test6",
+  "module": "mods/local/bf4_holo_hud_hellforge",
+  "game": "25480438",
+  "sdk": 16,
+  "loader": "Bingus Shared Loader",
+  "data_backend": "read-only SDK identity/settings + typed GameSession fields",
+  "mdl_required": false,
+  "data_hub_required": false,
+  "gameplay": false,
+  "coop": "per-player",
+  "game_tested": false,
+  "default_hud_hz": 30,
+  "default_data_hz": 10,
+  "crt": {
+    "boot_seconds": 0.96,
+    "scan_period_seconds": 2.25,
+    "persistent_scan": true,
+    "scan_style": "glyph-local-dimming",
+    "default_raster_count": 21,
+    "raster_count_range": [
+      1,
+      40
+    ],
+    "scan_speed_range": [
+      0.25,
+      4
+    ],
+    "independent_toggles": true
+  },
+  "source_sha256": "3aff5e262e09a9c22d891bd72ab2ea6a32c4fd68ecba32df7cd2a046e615f14a",
+  "patch_sha256": "960b8b60bf09383a41db490902ad242df563d720bf97e7714821afd4381f38cb",
+  "dll_sha256": "a3e4c70194f9fde184a0f234b50c8ff1f2a5fa31bf0f5362a2ff7267f98a648b",
+  "network_profile": {
+    "build": "25480438",
+    "verified_weapon_types": 343,
+    "omitted_types": [
+      "17783758",
+      "30294946",
+      "41de83ec",
+      "56e55184",
+      "a4eff4fa",
+      "bbdb37fc",
+      "c4235b66"
+    ],
+    "verified_backpack_types": 29,
+    "player_avatar_verified": true,
+    "native_sdk": 16
+  },
+  "limitations": [
+    "Offline fixtures do not validate live camera alignment or frame time.",
+    "SDK resource capacities include live edits; attachment-derived instance capacities are unverified.",
+    "Backpack maximum uses marked vanilla observation if SDK Deposit mapping is absent."
+  ]
+}

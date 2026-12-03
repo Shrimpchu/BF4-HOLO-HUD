@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "webbox.first-person-camera",
+  "name": "First Person Camera by Webbox — BF4 HUD / F3",
+  "version": "1.0.347-bf4.1",
+  "description": "Local compatibility adaptation: F3 default/migration, scalar actual-camera state for BF4 Holo HUD. Original names bridge unchanged.",
+  "gameplay": false,
+  "coop": "per-player",
+  "code": {
+    "dll": "fpc_names.dll",
+    "sdk": 7,
+    "prebuilt": true,
+    "game": "25480438"
+  }
+}

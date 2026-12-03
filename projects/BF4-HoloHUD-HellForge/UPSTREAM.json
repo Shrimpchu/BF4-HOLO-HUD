@@ -1,0 +1,8 @@
+{
+  "bf4_hud": "0.2.13",
+  "target_game": "25480438",
+  "reference_fpc": "Webbox 1.0.347 (archive label 2.5.2)",
+  "runtime": "Bingus Shared Loader + HellForge SDK 16",
+  "mdl_required": false,
+  "hub_required": false
+}

@@ -1,0 +1,227 @@
+== chef
+  89 checks passed, 0 failed
+  --- log (first lines) ---
+  | [17:37:45] Helldiver POV 1.1.3-bf4.1 (Chef Shared Loader 1.0.1)
+  | [17:37:45] game build ?
+  | [17:37:45] performance timer: Application.time_since_launch
+  | [17:37:45] settings: Chef Shared Loader menu (F9)
+  | [17:37:45] game camera found (the view camera)
+  | [17:37:45] your Helldiver found, 2.60 m in front of the camera, the camera 0.60 m to its right (score 0.67, 2 in front)
+  | [17:37:45] first person: on
+  | [17:37:45] this world is not the Super Destroyer (a mission) (210 units)
+  | [17:37:45] aim: in a mech, lining up at 50 m
+  | [17:37:45] first person: off (game camera)
+  | [17:37:45] first person: on
+  | [17:37:45] first person: off (game camera)
+  | [17:37:45] first person: on
+  | [17:37:45] aim: in a mech, lining up at 50 m
+== boot
+  192 checks passed, 0 failed
+  --- log (first lines) ---
+  | [17:37:46] Helldiver POV 1.1.3-bf4.1 (global update/render)
+  | [17:37:46] game build ?
+  | [17:37:46] performance timer: Application.time_since_launch
+  | [17:37:46] settings: 103 options in HD2 Mod Setting GUI, 0 from <mock-temp>\case-pkgs72l7\Arrowhead\Helldivers2\helldiver_pov_settings.txt
+  | [17:37:46] game camera found (the view camera)
+  | [17:37:46] your Helldiver found, 2.60 m in front of the camera, the camera 0.60 m to its right (score 0.67, 2 in front)
+  | [17:37:46] first person: on
+  | [17:37:46] this world is not the Super Destroyer (a mission) (210 units)
+  | [17:37:46] aim: in a mech, lining up at 50 m
+  | [17:37:46] first person: off (game camera)
+  | [17:37:46] first person: on
+  | [17:37:46] first person: off (game camera)
+  | [17:37:46] first person: on
+  | [17:37:46] aim: in a mech, lining up at 50 m
+== Destroyer and missions
+== Super Destroyer camera
+== Destroyer: the view camera matches a camera with nobody near it
+== Destroyer war table, menus and terminals
+== mission terminals stay first person
+== teammate in front of the camera
+== Destroyer recognised when its world comes back after a loading screen
+== Destroyer recognised while its world is still filling in
+== Destroyer: Warbond preview, then back (0.2.3: "waiting for your reinforcement")
+== Pelican at extraction
+== Destroyer walk-in: its narrow camera is not a menu once the game shows its normal camera
+== 1.1.1: after the war table the narrow camera still waits the full 2 s (the 1.0.8 crash guard)
+== Destroyer: war table game camera, other ship terminals follow the setting
+== FRV seat 45/58 and tank exit 100
+== FRV: getting in and out keeps first person
+== Hide Gear: backpack and support weapon told apart by shape
+== FRV machine gun (60): its own offsets, and the camera choice
+== Hide Gear: hidden gear stays hidden lying down
+== Hide Gear: hidden gear stays hidden in a vehicle seat, nothing new hidden there
+== Multiplayer: while you are down the camera follows a teammate - not taken for you
+== A "down" that was not one (no Hellpod comes): your own Helldiver again after 45 s
+== Ship: running off without turning, the game camera is found by following you
+== Shield in hand: its own near clipping (the left shoulder)
+== Precise Interaction Icons: a kind is learned when you pick one up, then marked where it really is
+== Center Reticle: always, or for weapons marked with F8
+== Icons: learned even when picking up plays an interaction animation
+== Reticle: only the weapon pointing where you aim; never on the ship; gone in scope view
+== Icons: the A button on a controller counts as interact
+== Reticle: not the stowed weapon when you look up; stratagem ball; grenade on D-pad right; passenger seat
+== Icons: the game takes the item on the frame you press; a kicked lid is not learned; forgetting
+== Panel: closes on a new world and leaves nothing on screen
+== 0.5.6: firing keeps the reticle; a long thing by one hand is not your gun; feet items; icons in seats
+== Aim Alignment: Weapon distance - where the gun and the game camera lines cross
+== Icons: nothing that moves along with you; a container dropped off you
+== 0.5.9: idle sway with a far target does not move the distance; pistols; built-in icons with labels
+== Guard dog backpacks are known by kind: never hidden, so the dog is never shrunk
+== Ballistic shield: never hidden, never shrunk, never switched off (0.4.8 showed a second shield in it)
+== Units at your feet are never taken for gear (crouched, seated)
+== Log lines carry the time of day
+== Mech: the parts of the mech are never looked at (0.4.6 crash in a mech)
+== Aim Alignment: an unknown value falls back to Smart
+== while watching cameras, the one the game view lands on is taken at once
+== Hide Gear: a hidden part brought in front of you shows at once (the scope on a drawn rifle)
+== Hide Gear: the rifle in your hands is never hidden (0.3.0 hid it looking down-left)
+== Mech View: gun line (exact)
+== Pelican alone: no seat view while still walking to the seat
+== Mech: the game aim view is ignored (FOV stays wide)
+== Hide Gear: a hand passing the stowed weapon does not show it
+== Pelican in multiplayer: seated waiting (93) keeps first person
+== Smart alignment holds while you drop off a ledge
+== Pelican alone: the cut while still on foot holds first person (no flash of the outside shot)
+== Hide Gear: guard dog attached to its hidden backpack; the airburst rockets are not a dog
+== Destroyer: leaving the war table ends the terminal without moving
+== Aiming down: left/right lines up at the spot on the ground
+== Shield in your hand: view moves to its window; cape hidden by mesh and by bone
+== Hide Gear: a part of the hidden support weapon is not taken for a guard dog
+== shipped defaults
+== own Helldiver kept
+== camera settling after a drop
+== 0.5.12: reticle kept looking down while walking; stratagem hide only while held / until the ball is thrown
+== 0.5.12: a sample container you crouch on (close under your chest) is learned; your own gear never
+== 0.5.12: the machine gun magazine (9D) is never an icon
+== 0.5.12: a pistol (0.19 m long, both hands on it) is the weapon in your hands
+== 0.5.13: Weapon only - circling the view over the ground, idle sway close up, a wall that moves away
+== 0.5.13: own ship after a friend's - the view pose matches nothing and you stand still
+== 0.5.13: a machine gun on a SEAF soldier's back is not marked; one lying on the ground is
+== 0.5.16: 53991ea73dcc45a8 (goes about with you) is never marked; the HMG is not a dog backpack
+== 0.5.13: reticle - a grenade held and let go (thrown) brings it back soon; the sniper with one hand on it
+== 0.5.15: Weapon only - walking on with no readings (gun carried low) keeps the distance
+== 0.5.19: samples from the hashlist are marked without being learned
+== 0.5.20: Weapon distance - the gun held at rest (no readings) keeps the distance, no drop to the fixed one
+== 0.5.21: kinds not confirmed in game show the start of their id (3 characters when 2 would clash)
+== 0.5.23: Weapon only - steps of 10 m from 10 to 100, 7 m to change step, far targets scale up
+== 0.5.24: Aim Alignment Barrel - the view looks where the gun barrel points
+== 0.5.25: Weapon only - three ranges: 10, 25, 100 m
+== 0.5.26: icon groups from the game data - every group marked, each can be switched off
+== 0.5.26: icon groups - samples, black box, medals
+== 0.5.26: settings panel - holding down keeps moving through the rows
+== 0.5.26: Weapon Aim: Slow Glide - follows a new distance at once, slowly
+== 0.5.26: game-style reticle - dot in the centre, ring and bars that spread by stance
+== 0.5.26: game-style reticle - the ring follows where the gun points, the dot stays
+== 0.5.27: reticle - the bars stay in the centre while the ring follows the gun
+== 0.5.27: Weapon only - four ranges 10 / 25 / 50 / 100; Slow Glide at an even pace
+== 0.5.27: mech alignment distance; a hellpod is not "down"; the war table without the ship test
+== 0.5.28: a Helldiver that just vanishes (leaving a mission early) is not "down"; first person in a hellpod
+== 0.5.28: the Breaching Hammer is a support weapon; Mech Part Test shrinks one part of the mech and puts it back
+== 0.5.30: hellpod on the ship - always the game camera (drop zone screen, bridge, launch)
+== 0.5.31: Mark What You Look At (F11) learns the thing in the centre of the view; again forgets it
+== 0.5.33: down, then the mission goes away (same world handle): no 45 s wait; F11 unmark removes the marker
+== boot, settings from 0.1.0
+== 0.5.34: a one-handed gun (shield in the other hand): firing does not pull the distance in
+== 0.5.35: firing with a shield (both hands seen on the gun): the distance holds
+== 0.5.36: leaving a mission early (same world handle): the ship is found again - its hellpod gets the game camera
+== 0.5.36: Slow Glide moves the same number of metres every second (even on screen)
+== 0.5.37: ballistic shield at the hip holds; Hold While Turning off; reload hold until you fire; glide choice; no learning as a mission unloads
+== 0.5.38: hovering with the hover pack keeps aligning (the jump pack still holds); aiming ends the reload hold
+== 0.5.39: menu clean-up - order, Left / Right labels, FRV gunner and emplacement alignment split
+== 0.5.52: slider wording, Learn On Pickup gone, help texts, sample container with the samples, Cremator backpack picture
+== 0.5.41: Enemy Distance - extra enemy kinds, never nearer than Nearest, lost -> nearest fixed range
+== 1.1.1: Near Walls First - a wall 20 m away in front of an enemy 100 m behind it: the wall wins
+== 1.1.1: Ragdoll Head View - knocked over (layer 9 = 281 / 297 / 298) the view turns with your head
+== 0.5.41: Running Distance - running or sprinting lines up at 25 m
+== 0.5.41: Enemy Distance in a mech (Mech Alignment Distance no longer replaces it)
+== 0.5.47: the game's own icons: a common sample is drawn as its picture, not the diamond
+== 0.5.46: Mech Moving Reticle is quick and uses a cone (small targets; 8 degrees from 1.1.1)
+== 0.5.41: gear on other players is not marked; a mission item that stays put after a pickup
+== 0.5.41: a commando (solo) reinforcement is picked up without the camera riding down from far above
+== 0.5.41: with a teammate standing when you go down, the reinforcement wait stays
+== 0.5.41: F11 marks a big thing whose own position is off to the side, through its box
+== 0.5.51: F11 on a big thing far away makes it an aim target (and again takes it off)
+== 0.5.51: in a mech the view glides to an enemy over Mech Aim: Glide (2 s)
+== 0.5.42: the Grenadier Battlement's launcher is not marked; a lone grenade launcher is
+== 0.5.43: a reinforcement pod (layer 9 = 299) falling fast: game camera; landed: first person
+== 0.5.53: Mech Aim: Nearest (25 m) - an enemy 20 m away in a mech lines up at 25 m; 0 = as on foot
+== boot, no menus
+== 0.5.54: flat planes never marked; aim targets 5 m+ away; Epoch and hover pack never dog backpacks
+== 0.5.55: a short gun in your hands (break-action shotgun, 0.64 m) is not hidden as a backpack
+== 0.5.57: F11 never marks your own gear; small things first; lure mine; caltrops picture
+== 0.5.58: the weapon in your hands is never hidden by Hide Gear
+== 0.5.59: the weapon in your hands sticks (challenger must be 5 cm nearer; both-hands beats one hand)
+== 0.5.60: icon range up to 100 m
+== 1.0.0: maxigun and its backpack
+== 1.0.1: Chef, loading screen into the ship in the same world (same world id)
+== 1.0.1: Chef, loading screen into the ship in the same world (world id changes)
+== 1.0.1: Chef world id change drops the handles
+== 1.0.1: a camera jump in one frame is logged (Diagnostic Log)
+== 1.0.1: tank seat cameras reach further (a player wants the Bastion cupola view)
+== 1.0.1: tank driver / passenger offsets stay on the tank when the view turns (chef)
+== 1.0.1: tank driver / passenger offsets stay on the tank when the view turns (boot)
+== 1.0.2: toggle aim - the game aiming without the button held (chef)
+== 1.0.2: toggle aim - the game aiming without the button held (boot)
+== 1.1.1: Sprint FOV Change - wider while sprinting (faster than your jog), back when you stop; 0 = off; not while aiming
+== 1.0.2: Head Smoothing below -20 exaggerates the head bob
+== 1.0.3: CC1 is a crate (never marked)
+== 1.0.3: a sample container on a player standing still is not marked
+== 1.0.3: Chef menu headings (Main, Vehicles, Extras)
+== 1.0.3: ballistic shield in hand - no gun readings, the Fixed distance
+== 1.0.4: performance parts (chef)
+== 1.0.4: performance parts (boot)
+== 1.0.4: a big minefield - far items are not asked every frame
+== 1.0.4: a still view sends no rectangle updates
+== 1.0.4: enemies are not carriers
+== 1.0.4: markers behind you do not use up the 40
+== 1.0.4: One True Flag (FLG, support, picture A207); 505 never marked
+== 1.0.4: Head Smoothing 0 is off; old saved values carried over
+== 1.0.4: FDF and A48 never marked
+== 1.0.4: smaller gold diamonds
+== 1.0.4: the sweep fits the number of items
+== 1.0.4: enemies found by path are not carriers; A1D never marked
+== 1.0.4: D30 never marked
+== 1.0.4: no backward shift while prone
+== 1.0.5: the rock and the ground are never aim targets; a learned kind found everywhere is scenery
+== 1.0.5: a part of the illegal broadcast is an aim target for everyone; CA4 never marked; C4 pack and remote
+== 1.0.7: no mech probe here any more (moved to the Mech HUD): nothing read from the game session
+== 1.0.5: shotgun probe while the break-action shotgun is in your hands
+== 1.0.6: no LOD object calls; the detail lock setting is gone
+== 1.0.6: nothing asked of a destroyed unit or of a camera on one
+== 1.0.5: a change in the list of worlds drops every handle (1.1.1: not your Helldiver in a mission); a main world not in the list is left alone
+== 1.0.5: dropping handles removes the markers' screen GUI first (markers stayed on screen after a mission)
+== 1.0.6: the Spear rocket never marked
+== 1.0.8: a camera showing a menu is left alone (noradcomm: crashes on the ship at the walk-in / launch)
+== 1.0.8: Terminal FOV Change (a player: a FOV just for terminals)
+== 1.0.9: the specimen case (mission objective) is named, with the specimen container picture
+== 1.0.9: the Gator (mission vehicle) - its seats (72, 83) and getting in / out (75, 77, 81), from the tester's log
+== 1.0.9: Gator seats - their own offsets (driver 120 cm up, gunner 165 cm up), not the FRV sliders
+== 1.0.9: no aim alignment in the Gator (tester: not needed; it turned the view about while driving)
+== 1.0.9: Gator Camera - which Gator seats get the game camera (like FRV Camera)
+== 1.0.9: Terminal FOV Change right under Game Camera at Terminals
+== 1.0.9: parts of one gun (its scope, a rail) do not take turns as the weapon in your hands (tester log 17:12)
+== 1.1.0: On Death - Signal lost: black with SIGNAL LOST until the reinforcement drop
+== 1.1.1: On Death - Helmet cam: the camera the screen shows (the game's death camera) rides your head
+== 1.1.1 second test: Helmet cam - a head torn off but lying by the body: SIGNAL LOST
+== 1.1.1: On Death - Helmet cam: no camera found -> the game camera after 4 s, nothing broken
+== 1.1.0: On Death - Game camera (the default): no black screen
+== 1.1.0: On Death - the test build's When You Go Down = 3 carries over as Signal lost
+== 1.1.1: Reticle In Third Person (first person off with F3), styles, colours, size
+== 1.1.1 test fixes: shapes the right way up (the screen GUI counts y upwards), round, a menu press is no grenade
+== 1.1.1 third test: a big reticle standing still makes no engine colours each frame (icons lost their colour)
+== 1.1.1 sixth test: Reticle Thickness changes the game style and the Dot too
+== 1.1.1 sixth test: a rectangle given a bad colour is put right within a second though nothing moves
+== 1.1.1 fifth test: a head the game shrank to nothing (blown apart) is not put back to full size (floating heads)
+== 1.1.1: Reticle In Third Person with first person off from the start (settings file)
+== 1.1.1: Smart: Ignore Recoil Jumps - a shot kicking the gun line out to "far" is not a reading
+== 1.1.2 (chef): the game shows the neck again (scope / aiming) - hidden again, not left showing (kacper12353, Nexus)
+== 1.1.2 (boot): the game shows the neck again (scope / aiming) - hidden again, not left showing (kacper12353, Nexus)
+== 1.1.3 (chef): Hide Cape takes only a real cape piece - IE-57 Hell-Bent arms hang further behind (tester, mission)
+== 1.1.3 (boot): Hide Cape takes only a real cape piece - IE-57 Hell-Bent arms hang further behind (tester, mission)
+== 1.1.3 (chef): first person switched on in the Pelican seat view (off since the mission) - no render errors
+== 1.1.3 (boot): first person switched on in the Pelican seat view (off since the mission) - no render errors
+== 1.1.3 (chef): Hide Torso Armour - learned from the game's scope view, hidden in first person only (BigBr0ther1984)
+== 1.1.3 (boot): Hide Torso Armour - learned from the game's scope view, hidden in first person only (BigBr0ther1984)
+== 1.1.3: the game font - panel (Boot), SIGNAL LOST (kept text, updated not re-made), fallback when refused
+TOTAL: 993 passed, 0 failed

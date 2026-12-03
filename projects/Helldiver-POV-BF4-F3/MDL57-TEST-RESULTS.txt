@@ -1,0 +1,12 @@
+PASS Native MDL registers fresh F3 binding
+PASS Old F6 binding is not registered
+PASS Native MDL context drives the actual first-person camera
+PASS Native render hook preserves the original game render
+PASS F3 releases first-person camera/bridge
+PASS F3 re-enables first-person camera
+PASS Disable restores original game render
+PASS Disable removes public bridge
+PASS Later render wrappers remain functional after disable
+PASS No invalid mock-engine accesses
+PASS Actual POV bridge makes the actual HUD render with a separate engine proxy
+PASS Actual POV disable returns the actual HUD to the waist anchor

@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "local.bf4-holo-hud",
+  "name": "BF4 Holo HUD (HellForge)",
+  "version": "0.1.0-test6",
+  "description": "Client-only HUD: read-only HellForge SDK data, ammo/health/mode display, perspective motion and first-person compatibility. Requires Bingus Shared Loader.",
+  "gameplay": false,
+  "coop": "per-player",
+  "code": {
+    "dll": "bf4hud_hf.dll",
+    "sdk": 16,
+    "prebuilt": true,
+    "game": "25480438"
+  }
+}

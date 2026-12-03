@@ -1,0 +1,39 @@
+{
+  "scenario": "181 owned objects, Tenderizer last; then 6 seconds at 120 update callbacks/s; mock only",
+  "baseline": {
+    "scan": {
+      "samples_to_match": 121,
+      "calls": {
+        "type": 30674,
+        "exists": 21901,
+        "field": 7
+      },
+      "scan_retained_kib": 1847.2,
+      "total_lua_kib": 2080.44
+    },
+    "runtime": {
+      "reads": 720,
+      "triangles": 880560,
+      "writes": 7,
+      "builds": 720
+    }
+  },
+  "current": {
+    "scan": {
+      "samples_to_match": 11,
+      "calls": {
+        "type": 2709,
+        "exists": 1991,
+        "field": 7
+      },
+      "scan_retained_kib": 46.09,
+      "total_lua_kib": 295.78
+    },
+    "runtime": {
+      "reads": 180,
+      "triangles": 220140,
+      "writes": 2,
+      "builds": 2
+    }
+  }
+}

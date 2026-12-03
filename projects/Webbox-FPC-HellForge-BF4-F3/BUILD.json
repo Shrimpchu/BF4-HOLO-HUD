@@ -1,0 +1,12 @@
+{
+  "version": "1.0.347-bf4.1",
+  "module": "mods/webbox/first_person_prototype",
+  "game_tested": false,
+  "default_toggle": "F3",
+  "migrate_saved_toggle": "F6 -> F3",
+  "camera_state_api": 1,
+  "source_sha256": "5930fd7f98a9c938e06b7d5daf045ea52c67d9f8145861f284dc402032662121",
+  "patch_sha256": "9110cdc09b2d3134ecb18c3277477e8608125c01ef9eee85c692713b111b0edd",
+  "fpc_names_sha256": "c2f6b48934a7163c47af853ea0e93e8b9d67910e08d82ce30756071be949ffa8",
+  "original_dll_unchanged": true
+}

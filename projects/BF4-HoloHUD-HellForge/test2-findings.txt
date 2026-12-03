@@ -1,0 +1,9 @@
+test1 real-session evidence:
+BingusSharedLoader.log: HUD Lua loaded, 0 startup failures.
+modloader.log: local.bf4-holo-hud DLL loaded, SDK 16.
+BF4-HoloHUD-HellForge.log: WAIT ANCHOR waiting-camera / anchor-behind-camera; WAIT WEAPON CLASSIFICATION.
+modloader.log: installed Webbox version 1.0.347, not BF4 companion.
+
+test2: gameplay-only camera candidates, all slots; resolved avatar names; periodic camera re-selection; original Webbox camera-at-local-head layout; typed held-weapon slot during selection transition; precise binding diagnostics.
+86 Lua tests passed; real bridge DLL + synthetic SDK FFI passed.
+Game validation of test2 is pending. No manager CLI or deployment used.

@@ -1,0 +1,177 @@
+--- upstream/helldiver_pov.lua
++++ local/helldiver_pov.lua
+@@ -28,7 +28,7 @@
+   rawset(_G, '__helldiver_pov', true)
+ end
+ 
+-local VERSION = '1.1.3'
++local VERSION = '1.1.3-bf4.1'
+ local NAME = 'Helldiver POV'
+ local MOD_ID = 'helldiver_pov'
+ local floor, abs, sqrt, min, max, exp, rad = math.floor, math.abs, math.sqrt, math.min, math.max, math.exp, math.rad
+@@ -88,7 +88,7 @@
+ 
+ -- ------------------------------------------------------------------------------------------------- log
+ local LOG = { file = nil, n = 0, once = {} }
+--- the time of day in front of every line (so a moment can be found without pressing F6; costs nothing measurable)
++-- the time of day in front of every line (so a moment can be found without pressing F3; costs nothing measurable)
+ local function stamp()
+   if type(os) ~= 'table' or type(os.date) ~= 'function' then return '' end
+   local ok, t = pcall(os.date, '%H:%M:%S')
+@@ -154,7 +154,7 @@
+ -- Boot Mod Loader 0.13.4 takes up to 1000 options a mod (older Boot took 32 a group); keys are separate (bindings).
+ local OPTS = {
+   { k = 'enabled', t = 'toggle', d = true, l = 'First Person',
+-    h = 'Camera at your Helldiver\'s eyes. The toggle key (F6) turns it off or on until you close the game; it starts from this setting the next time.' },
++    h = 'Camera at your Helldiver\'s eyes. The toggle key (F3) turns it off or on until you close the game; it starts from this setting the next time.' },
+   { k = 'forward', t = 'slider', gap = true, d = 6, min = -20, max = 40, step = 1, l = 'Camera Back / Forward (cm)',
+     h = 'How far in front of your head\'s centre the camera sits.' },
+   { k = 'up', t = 'slider', d = 4, min = -15, max = 25, step = 1, l = 'Camera Down / Up (cm)',
+@@ -376,7 +376,7 @@
+   -- (1.1.1, players' requests on Nexus: the reticle in third person too, and a choice of looks like Better Aim
+   -- Reticles - plain shapes of our own, drawn with Gui rects like the game-style one)
+   { k = 'reticle_tp', t = 'toggle', grp = 'ext', d = false, l = 'Reticle In Third Person',
+-    h = 'Centre Reticle also shows in third person: with first person turned off (F6) and in seats that use the game camera. Off: first person only.' },
++    h = 'Centre Reticle also shows in third person: with first person turned off (F3) and in seats that use the game camera. Off: first person only.' },
+   -- (1.1.1: a Reticle In Vehicles setting was tried and taken out again - the tester found ours a little off in every
+   -- vehicle in third person. MARK.veh_ret stays, switched off by MARK.VEH_ON.)
+   -- (key reticle_shape: reticle_style was 0.5.38's Reticle Look - old settings files may still hold it)
+@@ -402,7 +402,7 @@
+     h = 'Writes what the mod sees (states, found meshes, gear) to helldiver_pov.log. For bug reports.' },
+ }
+ local KEYS = {
+-  { k = 'key_toggle', d = 'f6', l = 'Toggle First Person' },
++  { k = 'key_toggle', binding = 'key_toggle_f3', d = 'f3', l = 'Toggle First Person' },
+   { k = 'key_reset', d = 'f7', l = 'Reset Camera' },
+   { k = 'key_panel', d = 'f10', l = 'Settings Panel', boot = true },
+   { k = 'key_reticle', d = 'f8', l = 'Reticle For This Weapon' },
+@@ -439,6 +439,15 @@
+ end
+ 
+ local HOST = { setup = false, keys = {}, ini_dirty = false, ini_at = 0, mom = nil, session_enabled = nil }
++-- MDL's context also has api=1; it is not the Chef service table.
++HOST.mdl_ctx = type(CHEF)=='table' and CHEF.mdl3==true and CHEF or nil
++if HOST.mdl_ctx then CHEF=nil end
++
++-- Scalar companion state on the existing HOST table (the upstream chunk is at Lua's local limit).
++HOST.hud_bridge = {api=1,owner='helldiver_pov',version=VERSION,frame=0,active=false,scoped=false}
++rawset(S, 'HelldiverPOVHUD', HOST.hud_bridge)
++rawset(_G, 'HelldiverPOVHUD', HOST.hud_bridge)
++
+ local CLOCK = { t = 0, dt = 1 / 60 }
+ -- (0.5.41, Performance Readout: frame time, and how long the mod takes. The timer is whichever moves within a frame:
+ -- Application.time_since_launch if it does, else os.clock.)
+@@ -1076,7 +1085,7 @@
+   end
+   for _, k in ipairs(KEYS) do
+     if not k.boot then
+-      local b = try(CHEF.bind, k.k, k.d, k.l)
++      local b = try(CHEF.bind, k.binding or k.k, k.d, k.l)
+       HOST.keys[k.k] = { chef = b, name = k.d }
+     end
+   end
+@@ -1152,8 +1161,8 @@
+   for _, k in ipairs(KEYS) do
+     local h = { name = k.d }
+     if type(mbb) == 'table' and type(mbb.register_binding) == 'function' then
+-      local ok, accepted = pcall(mbb.register_binding, MOD_ID .. '.' .. k.k, k.l, nil, { default = k.d })
+-      if ok and accepted then h.mbb = mbb; h.id = MOD_ID .. '.' .. k.k end
++      local ok, accepted = pcall(mbb.register_binding, MOD_ID .. '.' .. (k.binding or k.k), k.l, nil, { default = k.d })
++      if ok and accepted then h.mbb = mbb; h.id = MOD_ID .. '.' .. (k.binding or k.k) end
+     end
+     HOST.keys[k.k] = h
+   end
+@@ -4722,7 +4731,7 @@
+   if g then
+     if VIEW.seat or VIEW.cut_hold or kind == 'mech' then
+     elseif not aiming or not VIEW.fov_hip then VIEW.fov_hip = (VIEW.fov_hip and not aiming) and lerp(VIEW.fov_hip, g, 0.2) or g end
+-    -- (1.1.3, the tester's log 15:42:14: F6 pressed in the Pelican seat view - first person had been off since the
++    -- (1.1.3, the tester's log 15:42:14: F3 pressed in the Pelican seat view - first person had been off since the
+     -- mission, so no on-foot FOV was known yet; the seat view skips measuring it -> 'max' got nil, render errors)
+     local ratio = kind == 'mech' and 1 or min(1, g / max(0.05, VIEW.fov_hip or g))
+     local target = g
+@@ -5085,6 +5094,7 @@
+ local RECOVER = { errors = 0, resets = 0, pause_until = 0, stopped = false }
+ -- (handles always belong to W.world: world_check drops them the moment another world shows up)
+ local function reset_camera(why)
++  HOST.hud_bridge.active, HOST.hud_bridge.scoped = false, false
+   local cam = CAM.cam
+   if cam and W.world and same(CAM.world, W.world) then pcall(VIEW.release, cam) end
+   if W.world then pcall(HIDE.restore_all, true) end
+@@ -6851,12 +6861,18 @@
+ 
+ local function frame_render()
+   CLOCK.frame = (CLOCK.frame or 0) + 1
++  HOST.hud_bridge.frame = CLOCK.frame
++  HOST.hud_bridge.active, HOST.hud_bridge.scoped = false, false
+   if RECOVER.stopped or CLOCK.t < RECOVER.pause_until then return end
+   local t0 = PERF.now()
+   local ok, err = pcall(function()
+     MARK.tick = (MARK.tick or 0) + 1
+     local t_v = PERF.now()
+-    if world_check() then VIEW.frame() end
++    if world_check() then
++      VIEW.frame()
++      HOST.hud_bridge.active = VIEW.active == true and ((VIEW.w or 0) > 0.01 or VIEW.scoped == true)
++      HOST.hud_bridge.scoped = VIEW.scoped == true
++    end
+     PERF.add('view', t_v)
+     -- (0.5.1: the reticle stayed on screen through the sniper's scope view: anything not drawn this frame goes)
+     if MARK.stamp ~= MARK.tick then MARK.hide() end
+@@ -6864,15 +6880,55 @@
+   end)
+   PERF.mod = PERF.mod + (PERF.now() - t0)
+   pcall(PERF.frame)
+-  if not ok then failed('render', err) end
++  if not ok then HOST.hud_bridge.active=false; failed('render', err) end
+ end
+ local function frame_shutdown()
++  HOST.hud_bridge.active, HOST.hud_bridge.scoped = false, false
++  if rawget(S, 'HelldiverPOVHUD') == HOST.hud_bridge then rawset(S, 'HelldiverPOVHUD', nil) end
++  if rawget(_G, 'HelldiverPOVHUD') == HOST.hud_bridge then rawset(_G, 'HelldiverPOVHUD', nil) end
+   pcall(reset_camera, 'game shutting down')
+   if not CHEF and HOST.ini_dirty then pcall(INI.write) end
+ end
+ 
+ log('%s %s (%s)', NAME, VERSION, CHEF and ('Chef Shared Loader ' .. tostring(CHEF.loader_version)) or 'global update/render')
+ log('game build %s', tostring(try(SApp.build_identifier) or try(SApp.build) or '?'))
++
++if HOST.mdl_ctx then
++  -- MDL dev.57 has on_update/on_disable, but no on_render. Chain the real game render,
++  -- restore it only if still ours, and keep an inert pass-through if another mod wrapped us.
++  -- getfenv(0) is the Lua thread's game globals, not the per-addon legacy callback proxy.
++  function HOST.install_native_render()
++    local globals=getfenv(0)
++    local previous=globals.render
++    local epoch=HOST.mdl_epoch
++    local wrapper=function(...)
++      if HOST.mdl_running and HOST.mdl_epoch==epoch then frame_render() end
++      if previous then return previous(...) end
++    end
++    HOST.mdl_globals,HOST.mdl_previous_render,HOST.mdl_render=globals,previous,wrapper
++    globals.rawset(globals,'render',wrapper)
++  end
++  return {
++    name=NAME,version=VERSION,author='Original Helldiver POV authors; local BF4 HUD adaptation',
++    description='Helldiver POV 1.1.3 local adaptation: MDL3 dev.57 lifecycle, F3 toggle, BF4 HUD camera state.',
++    on_enable=function(ctx)
++      HOST.mdl_epoch=(HOST.mdl_epoch or 0)+1;HOST.mdl_running=true;HOST.mdl_render=nil
++      rawset(S,'HelldiverPOVHUD',HOST.hud_bridge);rawset(_G,'HelldiverPOVHUD',HOST.hud_bridge)
++    end,
++    on_update=function(ctx,dt)
++      frame_update(dt)
++      if not HOST.mdl_render then HOST.install_native_render() end
++    end,
++    on_disable=function()
++      HOST.mdl_running=false
++      frame_shutdown()
++      local globals=HOST.mdl_globals
++      if globals and globals.render==HOST.mdl_render then
++        globals.rawset(globals,'render',HOST.mdl_previous_render)
++      end
++    end,
++  }
++end
+ if CHEF then
+   return { version = VERSION, update = frame_update, render = frame_render, shutdown = frame_shutdown }
+ end

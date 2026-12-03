@@ -1,0 +1,5 @@
+PASS real bridge DLL + synthetic SDK + LuaJIT 2.1 FFI snapshot
+PASS 376-byte snapshot / 60-byte item ABI
+PASS active child capacity lookup
+PASS native unload rejects further reads
+PASS full HUD and Webbox companion compile on LuaJIT 2.1

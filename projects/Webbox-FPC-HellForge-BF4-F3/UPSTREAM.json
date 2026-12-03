@@ -1,0 +1,10 @@
+{
+  "author": "Webbox",
+  "internal_version": "1.0.347",
+  "archive_label": "2.5.2",
+  "archive_name": "First Person Camera By Webbox (Hellforge) 17827 2.5.2 2026-11-17T06-58Z M4l7ErVZd.zip",
+  "archive_sha256": "de2a76be8732cae2157e8702806250f9de66c71e66a18bce1bf9474b22b3b85d",
+  "fpc_names_sha256": "c2f6b48934a7163c47af853ea0e93e8b9d67910e08d82ce30756071be949ffa8",
+  "license_identified": false,
+  "adaptation": "local BF4 HUD camera-state interface + F3 default and saved-F6 migration"
+}

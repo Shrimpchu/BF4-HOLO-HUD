@@ -1,0 +1,15 @@
+{
+  "Version": 1,
+  "Guid": "49e077a1-b1bd-5875-bec0-1912a2f25bec",
+  "Name": "Helldiver POV 1.1.3 \u2014 BF4 HUD / F3",
+  "Description": "Local Helldiver POV 1.1.3-bf4.1: MDL3 dev.57 lifecycle, F3 perspective toggle, BF4 Holo HUD companion state. Replace the original POV.",
+  "Options": [
+    {
+      "Name": "Helldiver POV 1.1.3 \u2014 BF4 HUD / F3",
+      "Description": "Local Helldiver POV 1.1.3-bf4.1: MDL3 dev.57 lifecycle, F3 perspective toggle, BF4 Holo HUD companion state. Replace the original POV.",
+      "Include": [
+        "Addon"
+      ]
+    }
+  ]
+}

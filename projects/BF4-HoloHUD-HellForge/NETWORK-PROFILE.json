@@ -1,0 +1,16 @@
+{
+  "build": "25480438",
+  "verified_weapon_types": 343,
+  "omitted_types": [
+    "17783758",
+    "30294946",
+    "41de83ec",
+    "56e55184",
+    "a4eff4fa",
+    "bbdb37fc",
+    "c4235b66"
+  ],
+  "verified_backpack_types": 29,
+  "player_avatar_verified": true,
+  "native_sdk": 16
+}

@@ -1,0 +1,5 @@
+Confirmed source contract: NarrowHUD 2.4.0 CN, triangle helper: Vector3(x, 0, y), then Gui.triangle(gui,a,b,c,layer,color).
+Previous HFCanvas emitted Vector3(x,y,0): zero area on the engine screen plane.
+F4 input: reference key enumeration / button_index; window functions require explicit main-window handle.
+Latest real-session log starts HellForge HUD test2, so this is not an old-package-only report.
+Native bridge unchanged. No manager CLI/deployment used. test3 game validation pending.
