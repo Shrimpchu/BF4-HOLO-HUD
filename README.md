@@ -54,6 +54,10 @@ py -3.12 -m venv .venv
 - [验证结果与基线说明](docs/VERIFICATION.md)
 - [协作约定](AGENTS.md)
 
+### 许可证
+
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（SPDX: `LicenseRef-MITNC-1.0`）发布，版权归 `Copyright (c) 2026 Shrimpchu` 所有。第三方组件与字体遵循各自随附的许可证文件。
+
 ---
 
 ## English
@@ -81,7 +85,6 @@ Preview animation: [Offline CRT Preview](docs/BF4-HoloHUD-CRT.gif).
 | `BF4-HoloHUD` | MDL3 dev.57, GUI API 1, Data Hub 0.6.6 | `BF4-HoloHUD-release1.1-dev57.zip` |
 | `BF4-HoloHUD-HellForge` | HellForge build 25480438, SDK 16, Bingus Shared Loader | `BF4-HoloHUD-HellForge-0.1.0-test6.zip` |
 
-
 ### Quick Start (Test & Build)
 
 Open PowerShell in the repository root with Windows x64 Python 3.12:
@@ -106,3 +109,7 @@ If you modify the HellForge C bridge, run from **x64 Native Tools Command Prompt
 - [Field Tests & Logs](docs/FIELD-TESTS.md)
 - [Verification & Baselines](docs/VERIFICATION.md)
 - [Collaboration Guidelines](AGENTS.md)
+
+### License
+
+This project is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (SPDX: `LicenseRef-MITNC-1.0`), `Copyright (c) 2026 Shrimpchu`. Third-party components and fonts remain subject to their respective included license files.
