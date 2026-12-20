@@ -10,7 +10,7 @@
 
 ### 当前版本与特性
 
-- **MDL 主线 (`projects/BF4-HoloHUD`)**：`release1.1`（基于 MDL3 dev.57、GUI API 1、Data Hub 0.6.6）
+- **MDL 主线 (`projects/BF4-HoloHUD`)**：`release1.1`（基于 MDL 3.6 (3.6.0-dev.1+)、GUI API 1、Data Hub 0.7.5+）
   - **字体与字形**：采用 **MJNgai PRC W5**（字重 500）预生成三角形网格字形，覆盖模式文本与数字读数（`0`–`9`、`-`）。
   - **状态感知**：支持 Hellpod 空投仓、外骨骼机甲（Exosuit）与固定炮台（Emplacement）期间自动挂起 HUD，退出时触发 CRT 重启扫描动画。
   - **动态跟随开关**：内置 `follow_motion`（「动态跟随角色」）选项，可切换随角色/武器运动的全息视角或静态屏幕锚定模式。
@@ -26,7 +26,7 @@
 
 | 开发入口（位于 `projects/`） | 依赖与目标 | 对应产物 |
 | --- | --- | --- |
-| `BF4-HoloHUD` | MDL3 dev.57、GUI API 1、Data Hub 0.6.6 | `BF4-HoloHUD-release1.1-dev57.zip` |
+| `BF4-HoloHUD` | MDL 3.6 (3.6.0-dev.1+)、GUI API 1、Data Hub 0.7.5+ | `BF4-HoloHUD-release1.1-mdl3.6.zip` |
 | `BF4-HoloHUD-HellForge` | HellForge 构建 25480438、SDK 16、Bingus Shared Loader | `BF4-HoloHUD-HellForge-0.1.0-test6.zip` |
 
 ### 快速开始（测试与构建）
@@ -66,7 +66,7 @@ A *Battlefield 4*-style holographic HUD mod workspace for *Helldivers 2*, featur
 
 ### Current Release & Features
 
-- **MDL Mainline (`projects/BF4-HoloHUD`)**: `release1.1` (MDL3 dev.57, GUI API 1, Data Hub 0.6.6)
+- **MDL Mainline (`projects/BF4-HoloHUD`)**: `release1.1` (MDL 3.6 (3.6.0-dev.1+), GUI API 1, Data Hub 0.7.5+)
   - **Typography & Glyphs**: Uses **MJNgai PRC W5** (weight 500) pre-triangulated glyph meshes for both mode labels and numeric readouts (`0`–`9`, `-`).
   - **Avatar State Awareness**: Automatically suspends the HUD while inside a Hellpod, Exosuit, or Emplacement, and plays a CRT reboot scan animation upon exit.
   - **Motion Toggle**: Includes a `follow_motion` («动态跟随角色») option to switch between dynamic character-following perspective and static screen-anchored mode.
@@ -82,7 +82,7 @@ Preview animation: [Offline CRT Preview](docs/BF4-HoloHUD-CRT.gif).
 
 | Project (`projects/`) | Target & Dependencies | Output Archive |
 | --- | --- | --- |
-| `BF4-HoloHUD` | MDL3 dev.57, GUI API 1, Data Hub 0.6.6 | `BF4-HoloHUD-release1.1-dev57.zip` |
+| `BF4-HoloHUD` | MDL 3.6 (3.6.0-dev.1+), GUI API 1, Data Hub 0.7.5+ | `BF4-HoloHUD-release1.1-mdl3.6.zip` |
 | `BF4-HoloHUD-HellForge` | HellForge build 25480438, SDK 16, Bingus Shared Loader | `BF4-HoloHUD-HellForge-0.1.0-test6.zip` |
 
 ### Quick Start (Test & Build)

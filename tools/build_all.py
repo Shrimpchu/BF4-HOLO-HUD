@@ -10,7 +10,7 @@ PROJECTS = ROOT / "projects"
 
 def main():
     jobs = [
-        ("BF4-HoloHUD/tools/build.py", ["--sdk", ROOT / "sdk/mdl3-dev57"], "BF4-HoloHUD-release1.1-dev57.zip"),
+        ("BF4-HoloHUD/tools/build.py", ["--sdk", ROOT / "sdk/mdl3-3.6"], "BF4-HoloHUD-release1.1-mdl3.6.zip"),
         ("BF4-HoloHUD-HellForge/tools/build.py", [], "BF4-HoloHUD-HellForge-0.1.0-test6.zip"),
         ("Helldiver-POV-BF4-F3/Source/tools/build.py", [PROJECTS / "Helldiver-POV-BF4-F3"],
          "Helldiver-POV-1.1.3-bf4.1-F3.zip"),

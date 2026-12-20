@@ -11,7 +11,7 @@ function Modes.new(engine)
         if t.roles:find('n',1,true) then groups[t.slot][#groups[t.slot]+1]=t end
     end
     local barrels={['3244dc49']={'步枪','榴弹'},['8fcdd35c']={'步枪','霰弹'}}
-    local programmed={['7bfb2e06']={'高爆反坦','高射'},['8a3c6fee']={'高射','集束炸弹'},b2bfd847={'高爆反坦','高爆'}}
+    local programmed={['7bfb2e06']={'高爆反坦','高射'},['8a3c6fee']={'高射','集束炸弹'},b2bfd847={'高爆反坦','高爆'},c920c2d3={'导引','非导引'},fd585726={'导引','非导引'},a88284b9={'导引','非导引'}}
     local function norm(value)
         if type(value)=='number' then value=string.format('%x',value) end
         if type(value)=='string' then return value:lower():gsub('^0x',''):gsub('^0+','') end
@@ -37,8 +37,8 @@ function Modes.new(engine)
         self.binding=nil;self.weapon=nil;self.phase=1;self.scanning=false;self.bindings={};self.children={}
     end
     function self:read(p,clock,build,context)
-        -- Decline supplemental reads after a game update; the normal Hub HUD still works.
-        if not WeaponData.builds[tostring(build)] then return nil,'network-build-mismatch' end
+        -- Runtime valid(t) verifies every network type and field ID via Network.object_info,
+        -- so mode detection continues working across future game/MDL builds when schemas match.
         local w=p.weapon
         if type(w)~='table' or not slots[w.slot] then return nil,'no-weapon-slot' end
         local session=Core.call(N.game_session)
@@ -112,7 +112,7 @@ function Modes.new(engine)
                     while cursor<=#list do
                         if budget<=0 then pending=true;break end
                         local t=list[cursor];cursor=cursor+1;budget=budget-1
-                        if Core.call(G.game_object_is_type,session,id,t.name)==true then record.type=t;break end
+                        if valid(t) and Core.call(G.game_object_is_type,session,id,t.name)==true then record.type=t;break end
                     end
                     record.progress[group]=cursor
                 end
@@ -254,7 +254,7 @@ function Modes.new(engine)
                         for i=1,32 do
                             local candidate=WeaponData.types[c.cursor];if not candidate then break end
                             c.cursor=c.cursor+1
-                            if Core.call(G.game_object_is_type,session,child,candidate.name)==true then c.type=candidate;break end
+                            if valid(candidate) and Core.call(G.game_object_is_type,session,child,candidate.name)==true then c.type=candidate;break end
                         end
                     end
                     if c.type and valid(c.type) then

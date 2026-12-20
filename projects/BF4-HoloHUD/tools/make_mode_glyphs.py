@@ -41,7 +41,7 @@ def generate(font_path):
     font=TTFont(font_path);upm=font['head'].unitsPerEm
     glyphs=font.getGlyphSet(location={'wght':700}) if 'fvar' in font else font.getGlyphSet()
     cmap=font.getBestCmap()
-    chars='安不部署引爆步枪榴霰齐全自动半连发高爆反坦射集束炸弹0123456789- RPM填补药'
+    chars='安不部署引爆步枪榴霰齐全自动半连发高爆反坦射集束炸弹导非0123456789- RPM填补药'
     meshes={}
     for ch in sorted(set(chars)):
         glyph=glyphs[cmap[ord(ch)]];pen=FlattenPen(glyphs);glyph.draw(pen)
@@ -56,13 +56,13 @@ def generate(font_path):
         faces=list(polygonize(unary_union(edges)))
         shape=unary_union([face for face in faces if sum(sign for poly,sign in contours
                            if poly.covers(face.representative_point()))!=0])
-        shape=shape.simplify(upm*.003,preserve_topology=True)
+        shape=shape.simplify(upm*.010,preserve_topology=True)
         tris=[]
         for tri in constrained_delaunay_triangles(shape).geoms:
             points=list(tri.exterior.coords)[:3]
             tris.append([round(z,5) for x,y in points for z in (x/upm,.88-y/upm)])
         meshes[ch]={'advance':round(glyph.width/upm,5),'triangles':tris}
-    labels=['安全','不安全','部署','引爆','步枪','榴弹','霰弹','齐射','全自动','半自动','连发','高爆反坦','高射','集束炸弹','高爆']
+    labels=['安全','不安全','部署','引爆','步枪','榴弹','霰弹','齐射','全自动','半自动','连发','高爆反坦','高射','集束炸弹','高爆','导引','非导引']
     max_digit=max(len(meshes[ch]['triangles']) for ch in '0123456789')
     budget=max(max(sum(len(meshes[ch]['triangles']) for ch in s) for s in labels),
                4*max_digit+sum(len(meshes[ch]['triangles']) for ch in ' RPM'))

@@ -1,5 +1,5 @@
 local Mod={name='BF4 Holo HUD',version='release1.1',author='Local',
-    description='MDL3 dev.57 / GUI API 1 / HD2 Data Hub 0.6.6. Perspective HUD.'}
+    description='MDL 3.6 (3.6.0-dev.1+) / GUI API 1 / HD2 Data Hub 0.7.5+. Perspective HUD.'}
 local active=false
 local canvas,mode_canvas,reload_canvas,provider,reader,projection,motion,avatar_state,clockwork,pov
 local clock,frame_elapsed,next_data,next_log,next_build,next_diagnostic=0,0,0,0,0,0
@@ -97,8 +97,12 @@ end
 local function gui()
     local host=rawget(_G,'MDL3') or rawget(_G,'MDL')
     local api=type(host)=='table' and host.gui
-    local dev=type(host)=='table' and tonumber(tostring(host.version or ''):match('3%.0%.0%-dev%.(%d+)'))
-    if dev and dev<57 then return nil end
+    local ver=type(host)=='table' and tostring(host.version or '') or ''
+    if ver~='' then
+        if ver:match('^%d+%.%d+%.%d+') and not Core.version_ok(ver,3000000) then return nil end
+        local dev=tonumber(ver:match('^3%.0%.0%-dev%.(%d+)'))
+        if dev and dev<70 then return nil end
+    end
     if type(api)~='table' or not Core.number(api.api) or api.api<1 or type(api.canvas)~='function' then return nil end
     return api
 end
@@ -129,7 +133,7 @@ local function hub()
     if D~=last_hub then
         release_rate();reset_context();last_hub=D;cached_build=nil;next_build=0;next_data=clock
     end
-    if type(D)~='table' or not Core.version_ok(D.version,6006) then next_data=clock;hide('REQUIRES HD2 Data Hub 0.6.6');return nil end
+    if type(D)~='table' or not Core.version_ok(D.version,7005) then next_data=clock;hide('REQUIRES HD2 Data Hub 0.7.5');return nil end
     if Core.call(D.ready)~=true then next_data=clock;hide('WAIT HUB '..tostring(Core.call(D.state)));return nil end
     return D
 end
@@ -182,7 +186,7 @@ end
 local function draw(D,dt)
     local api=gui()
     if api~=provider then drop_canvas() end
-    if not api then log('REQUIRES MDL3 dev.57 GUI api 1');return end
+    if not api then log('REQUIRES MDL 3.6 (or 3.0.0-dev.70+) GUI api 1');return end
     if not canvas then
         canvas=api.canvas({layer=70,units='reference'})
         mode_canvas=api.canvas({layer=90,units='reference'})
@@ -305,7 +309,7 @@ function Mod.on_enable(ctx)
     local E=rawget(_G,'stingray') or rawget(_G,'s3d') or {}
     reader=Modes.new(E);projection=Projection.new(E);motion=Motion.new();avatar_state=AvatarState.new(E);clockwork=Core.mode_clock();pov=Core.pov_tracker()
     settings(ctx);active=true;frame_elapsed=1/config.hud_hz
-    log('START '..Mod.version..'; MDL3 dev.57 / GUI 1 / Hub 0.6.6; stable waist projection; POV companion support')
+    log('START '..Mod.version..'; MDL 3.6 / GUI 1 / Hub 0.7.5+; stable waist projection; POV companion support')
 end
 function Mod.on_update(ctx,dt)
     if not active then return end

@@ -1,10 +1,10 @@
 {
-  "mdl": "3.0.0-dev.57",
-  "hub": "0.6.6",
-  "game_build": "26568081",
-  "profile_key": "6AF322C1:03382000:6AF2D5E6",
-  "source_package": "MDL3-3.0.0-dev.57-preview-Data-Hub-0.6.6.zip",
-  "hub_source_sha256": "834c52e4d18c6ddee9a46d6eb25bc3d797318bcb74361646d12dfd0f5e93c360",
+  "mdl": "3.6.0-dev.1",
+  "hub": "0.7.5",
+  "game_build": "27243501",
+  "profile_key": "6B1875F4:0356E000:6B18354F",
+  "source_package": "MDL3-3.6.0-dev.1-preview-Data-Hub-0.7.5.zip",
+  "hub_source_sha256": "c3d3b7d0eb91ccb0b06ff5b1e825edae6dfc1c4e57251459a42a6419e48e8d88",
   "runtime_verified": false,
   "optional_pov_companion": "Helldiver POV 1.1.3-bf4.1",
   "settings_api": "ModOptionsMenu API 1: slider, toggle"

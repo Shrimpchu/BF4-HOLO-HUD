@@ -14,7 +14,7 @@ def runtime(main=False):
 
 MOCK='''
 os.getenv=function() return nil end -- tests never write into the game's settings directory
-ops={}; texts={}; mode_ops={}; reload_ops={}; text_calls=0; destroyed=0; clears=0
+ops={}; texts={}; mode_ops={}; text_calls=0; destroyed=0; clears=0
 screen={w=1920,h=1080,pixel_w=1920,pixel_h=1080,scale=1}
 canvas={}
 function canvas:begin() ops={} end
@@ -38,14 +38,14 @@ function textcanvas:text() error('Mode text must use projected geometry') end
 function textcanvas:triangle(a,b,c,d,e,f,color) mode_ops[#mode_ops+1]={a,b,c,d,e,f,color[1],color[2],color[3],color[4]} end
 function textcanvas:clear() texts={};mode_ops={} end
 function textcanvas:destroy() texts={};mode_ops={};destroyed=destroyed+1 end
+reload_ops={}
 reloadcanvas={}
 function reloadcanvas:begin() reload_ops={} end
 function reloadcanvas:finish() end
-function reloadcanvas:text() error('Reload text must use projected geometry') end
 function reloadcanvas:triangle(a,b,c,d,e,f,color) reload_ops[#reload_ops+1]={a,b,c,d,e,f,color[1],color[2],color[3],color[4]} end
 function reloadcanvas:clear() reload_ops={} end
 function reloadcanvas:destroy() reload_ops={};destroyed=destroyed+1 end
-MDL3={version='3.0.0-dev.57',gui={api=1,canvas=function(opts) return opts.layer==95 and reloadcanvas or (opts.layer==90 and textcanvas or canvas) end}}
+MDL3={version='3.6.0-dev.1',gui={api=1,canvas=function(opts) return opts.layer==95 and reloadcanvas or (opts.layer==90 and textcanvas or canvas) end}}
 stingray={
  Application={main_world=function() return 1 end},
  World={units_by_resource=function() return {88} end},
@@ -59,7 +59,7 @@ function player(rounds,mags,weapon)
  position={x=0,y=0,z=0},weapon={entity=weapon or 7,slot='primary',ammo_type='magazine',rounds=rounds or 28,capacity=30,mags=mags or 6}}
 end
 p=player(); ready=true; epoch=1
-HD2Data={version='0.6.6',ready=function() return ready end,mission=function() return {in_mission=true,epoch=epoch} end,
+HD2Data={version='0.7.5',ready=function() return ready end,mission=function() return {in_mission=true,epoch=epoch} end,
  player_ammo=function() return p end,build=function() return {build='26568081'} end,aim=function() return {camera={x=0,y=-3,z=1}} end}
 '''
 
@@ -150,11 +150,30 @@ class HudTests(unittest.TestCase):
             self.assertLess(a[6]-a[2],b[4]-b[2])
     def test_version_guard(self):
         self.assertFalse(self.api.core.version_ok('0.3.0',6000));self.assertTrue(self.api.core.version_ok('0.6.0',6000))
-    def test_network_unsupported_build_never_reads(self):
-        engine=self.table("{Network={game_session=function() error('must not call') end}}")
-        r=self.api.modes.new(engine)
-        out,reason=r.read(r,self.table('player()'),0,'future','x')
-        self.assertIsNone(out);self.assertEqual(reason,'network-build-mismatch')
+    def test_future_build_matches_when_object_info_valid(self):
+        r=self.network('7bfb2e06')
+        d,status=r.read(r,self.lua.globals().p,0,'future-99999999','p')
+        self.assertEqual(status,'matched')
+        self.assertEqual(d.fire.value,1)
+    def test_future_build_never_reads_when_object_info_mismatches(self):
+        self.lua.globals().api=self.api
+        r=self.lua.execute('''
+        type_calls=0; field_calls=0
+        local e={Network={game_session=function() return 12 end,peer_id=function() return 'abc' end,
+          object_info=function() return {fields={}} end},GameSession={
+          in_session=function() return true end,objects_owned_by=function() return {99} end,
+          game_object_exists=function() return true end,
+          game_object_is_type=function() type_calls=type_calls+1;return false end,
+          game_object_field=function() field_calls=field_calls+1;return nil end}}
+        return api.modes.new(e)
+        ''')
+        p=self.table('player()')
+        out,reason=r.read(r,p,0,'future-99999999','x')
+        self.assertIsNone(out);self.assertEqual(reason,'classifying-generic')
+        out,reason=r.read(r,p,1,'future-99999999','x')
+        self.assertIsNone(out);self.assertEqual(reason,'unmatched-weapon')
+        self.assertEqual(self.lua.globals().type_calls,0)
+        self.assertEqual(self.lua.globals().field_calls,0)
     def network(self,hash):
         self.lua.globals().api=self.api
         self.lua.globals().wanted=hash
@@ -573,20 +592,89 @@ class HudTests(unittest.TestCase):
 
     def test_new_build_uses_verified_network_layout(self):
         r=self.network('7bfb2e06')
-        d,status=r.read(r,self.lua.globals().p,0,'26568081','p')
-        self.assertEqual(status,'matched')
-        self.assertEqual(d.fire.value,1)
+        for build in ('26568081','dump20261208','27243501'):
+            d,status=r.read(r,self.lua.globals().p,0,build,'p')
+            self.assertEqual(status,'matched')
+            self.assertEqual(d.fire.value,1)
 
-    def test_dev57_and_hub066_entry_requirements(self):
+    def test_mdl36_and_hub075_entry_requirements(self):
         lua,mod=runtime(main=True);lua.execute(MOCK)
-        lua.execute("MDL3.version='3.0.0-dev.56'")
+        lua.execute("MDL3.version='2.9.0'")
         mod.on_enable(lua.table());mod.on_update(lua.table(),.04)
         self.assertEqual(len(lua.globals().ops),0)
-        lua.execute("MDL3.version='3.0.0-dev.57';HD2Data.version='0.6.0'")
+        lua.execute("MDL3.version='3.0.0-dev.69'")
         mod.on_update(lua.table(),.04)
         self.assertEqual(len(lua.globals().ops),0)
-        lua.execute("HD2Data.version='0.6.6'")
+        lua.execute("MDL3.version='3.6.0-dev.1';HD2Data.version='0.7.0'")
         mod.on_update(lua.table(),.04)
-        self.assertGreater(len(lua.globals().ops),0)
+        self.assertEqual(len(lua.globals().ops),0)
+        for mdl_ver,hub_ver in [('3.0.0-dev.70','0.7.5'),('3.6.0-dev.1','0.7.5'),('3.6.0-dev.20','0.8.0'),('3.6.0','1.0.0'),('4.0.0','1.0.0')]:
+            lua.execute(f"MDL3.version='{mdl_ver}';HD2Data.version='{hub_ver}'")
+            mod.on_update(lua.table(),.04)
+            self.assertGreater(len(lua.globals().ops),0,(mdl_ver,hub_ver))
+
+    def test_warrant_and_missile_pistol_guided_modes(self):
+        for wid in ('c920c2d3','fd585726'):
+            self.setUp()
+            r=self.network(wid)
+            p=self.table("{entity=3,peer='abc',alive=true,weapon={entity=7,slot='secondary',ammo_type='magazine',rounds=10,capacity=13,mags=3},loadout={secondary={entity=7,held=true,rounds=10}}}")
+            self.lua.globals().raw.fire_mode=3
+            self.lua.globals().raw.options=80
+            d,status=r.read(r,p,0,'27243501','p')
+            self.assertEqual(status,'matched')
+            self.assertIsNone(d.fire)
+            self.assertEqual(d.extra.label,'导引')
+            self.api.render.draw_mode(self.lua.globals().textcanvas,self.table("{mode={kind='ammo',value=1,label='导引'}}"),self.table('{x=0,y=0,depth=.15}'),1,1)
+            self.assertGreater(len(self.lua.globals().mode_ops),0)
+            self.lua.globals().raw.options=84
+            d,status=r.read(r,p,1,'27243501','p')
+            self.assertEqual(status,'matched')
+            self.assertIsNone(d.fire)
+            self.assertEqual(d.extra.label,'非导引')
+            self.api.render.draw_mode(self.lua.globals().textcanvas,self.table("{mode={kind='ammo',value=2,label='非导引'}}"),self.table('{x=0,y=0,depth=.15}'),1,1)
+            self.assertGreater(len(self.lua.globals().mode_ops),0)
+
+    def test_hub070_new_weapon_slots_are_handled_safely(self):
+        r=self.network('7bfb2e06')
+        for slot in ('slot_1c','slot_20'):
+            p=self.table(f"{{entity=3,peer='abc',alive=true,health=80,health_max=100,grenades=2,stims=2,weapon={{entity=7,slot='{slot}',ammo_type='magazine',rounds=10,capacity=20,mags=3}}}}")
+            d,status=r.read(r,p,0,'dump20261208','p')
+            self.assertIsNone(d)
+            self.assertEqual(status,'no-weapon-slot')
+            snap=self.api.core.snapshot(p,None)
+            self.assertEqual(snap.rounds,10)
+
+    def test_dec2026_new_weapons_profiles_and_shield_piercer_modes(self):
+        expected_new = {
+            '05c8563b','0a01663c','1779ab5d','40458673','503405c4','583acc47','66005160','7089a764',
+            '74980b02','78582593','7ce74da9','7e9d6e15','a88284b9','acb9974e','c4dd1ba3','cecab4a7',
+            'd3ea7640','d8c37c80','db125e48','df9f610a','ebaa3bac','f59d9a95','f964478c','fba1575c',
+        }
+        present = {t.id for t in self.api.data.types.values()}
+        self.assertEqual(len(present), 374)
+        self.assertTrue(expected_new.issubset(present))
+
+        r = self.network('a88284b9')
+        p = self.table("{entity=3,peer='abc',alive=true,weapon={entity=7,slot='support',ammo_type='magazine',rounds=4,capacity=4,mags=4},loadout={support={entity=7,held=true,rounds=4}}}")
+        self.lua.execute('raw.rounds=nil;raw.selected=0;raw.slot0=3;raw.chamber=false;raw.fire_mode=2;raw.options=80')
+        d, status = r.read(r, p, 0, '26926980', 'p')
+        self.assertEqual(status, 'matched')
+        self.assertEqual(d.extra.label, '导引')
+        self.assertIsNone(d.fire)
+        self.lua.globals().raw.options = 84
+        d, status = r.read(r, p, 1, '26926980', 'p')
+        self.assertEqual(status, 'matched')
+        self.assertEqual(d.extra.label, '非导引')
+        self.assertIsNone(d.fire)
+
+        self.setUp()
+        r = self.network('7e9d6e15')
+        p = self.table("{entity=3,peer='abc',alive=true,weapon={entity=7,slot='primary',ammo_type='heat',heat={value=0.25,max=1,sinks=3}},loadout={primary={entity=7,held=true,ammo_type='heat'}}}")
+        self.lua.execute('raw.heat=0.25;raw.fire_mode=1')
+        d, status = r.read(r, p, 0, '26926980', 'p')
+        self.assertEqual(status, 'classifying-generic')
+        d, status = r.read(r, p, 1, '26926980', 'p')
+        self.assertEqual(status, 'matched')
+        self.assertEqual(d.fire.value, 1)
 
 if __name__=='__main__': unittest.main(verbosity=2)

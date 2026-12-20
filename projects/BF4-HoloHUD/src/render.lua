@@ -2,7 +2,7 @@
 -- Fixed primitive slots let MDL3 update positions without rebuilding canvases.
 -- Hot draw paths reuse module-level buffers and inline frame-invariant projection math
 -- to minimize Lua GC churn and native triangle submission overhead.
-local Render={width=204,height=88,MAIN_BUDGET=2200,MAIN_STATIC_BUDGET=1600,MODE_BUDGET=900,RELOAD_BUDGET=900}
+local Render={width=204,height=88,MAIN_BUDGET=1400,MAIN_STATIC_BUDGET=950,MODE_BUDGET=900,RELOAD_BUDGET=900}
 local W=Render.width
 local HALF_H=44
 -- The clock starts on the first drawable frame of a life. A temporary loss

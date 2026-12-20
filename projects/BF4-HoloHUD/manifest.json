@@ -1,6 +1,6 @@
 {
-  "Name": "BF4 Holo HUD release1.1 (MDL3 dev.57 / POV compatible)",
-  "Description": "MDL3 dev.57 + Data Hub 0.6.6. Hides HUD in hellpods, exosuits, and emplacements with CRT reboot on exit; faster mode acquisition.",
+  "Name": "BF4 Holo HUD release1.1 (MDL 3.6 / POV compatible)",
+  "Description": "MDL 3.6 (3.6.0-dev.1+) + Data Hub 0.7.5+. Hides HUD in hellpods, exosuits, and emplacements with CRT reboot on exit; Warrant/DI-2 guided mode; runtime schema validation for future builds.",
   "Guid": "ef8464df-5cde-4bae-a44b-9eb085fd77b0",
   "Version": 1,
   "Options": [
