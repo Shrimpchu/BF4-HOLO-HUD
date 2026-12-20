@@ -76,11 +76,11 @@ class Hub57Tests(unittest.TestCase):
         get=function(k)return values[k]end}""")
         mod.on_enable(lua.eval('{settings={offset_x=215}}'))
         opts={k.split('.')[-1]:v for k,v in lua.globals().opts.items()}
-        self.assertEqual(len(opts),12)
+        self.assertEqual(len(opts),13)
         self.assertEqual(opts['offset_x'].default,215)
         self.assertEqual(opts['hud_hz'].default,30);self.assertEqual(opts['data_hz'].default,10)
         for key,o in opts.items():
-            if key in ('follow_motion','scan_enabled','raster_enabled'):
+            if key in ('hud_enabled','follow_motion','scan_enabled','raster_enabled'):
                 self.assertEqual((o.type,o.default),('toggle',True))
                 continue
             self.assertEqual(o.type,'slider');self.assertGreater(o.step,0)
@@ -118,6 +118,26 @@ class Hub57Tests(unittest.TestCase):
         self.assertLessEqual(lua.globals().reads,3);self.assertLessEqual(lua.globals().draws,21)
         ctx.settings.hud_hz=float('nan');mod.on_setting(ctx)
         self.assertEqual(mod.version,'release1.1')
+    def test_hud_enabled_toggle_skips_work_and_clears_canvases(self):
+        lua,mod,ctx=self.setup_counter(60,10)
+        mod.on_update(ctx,.05)
+        self.assertGreater(len(lua.globals().ops),0)
+        ctx.settings.hud_enabled=False;mod.on_setting(ctx,'hud_enabled',False)
+        before_r,before_d=lua.globals().reads,lua.globals().draws
+        for _ in range(60):mod.on_update(ctx,1/60)
+        self.assertEqual(len(lua.globals().ops),0)
+        self.assertEqual(len(lua.globals().mode_ops),0)
+        self.assertEqual(len(lua.globals().reload_ops),0)
+        self.assertEqual(lua.globals().reads,before_r)
+        self.assertEqual(lua.globals().draws,before_d)
+        ctx.settings.hud_enabled=True;mod.on_setting(ctx,'hud_enabled',True)
+        mod.on_update(ctx,.02)
+        self.assertGreater(len(lua.globals().ops),0)
+    def test_static_zero_padding_independent_of_pose(self):
+        v=self.api.core.snapshot(self.table('player()'),None)
+        self.api.render.draw(self.lua.globals().canvas,v,self.table('{x=123,y=456,depth=.15}'),1,1)
+        pad_tri=list(self.lua.globals().ops.values())[-1]
+        self.assertEqual((pad_tri[1],pad_tri[2],pad_tri[10]),(0,0,0))
     def test_backpack_rate_request_is_owned_and_released(self):
         lua,mod=runtime(main=True);lua.execute(MOCK)
         lua.execute('''

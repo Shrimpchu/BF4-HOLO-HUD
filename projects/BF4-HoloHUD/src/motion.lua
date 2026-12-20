@@ -66,7 +66,7 @@ end
 
 local function read_vec_fields(v) return v.x,v.y,v.z end
 local function read_anim_layers(fn,u)
-    local _,_,_,_,_,_,_,_,_,l9,_,_,_,_,l14=fn(u)
+    local _,_,_,_,_,_,_,_,l9,_,_,_,_,l14=fn(u)
     return l9,l14
 end
 
@@ -210,8 +210,7 @@ function AvatarState.new(E)
     end
     local self={}
     function self:reset()
-        self.world=nil;self.context=nil;self.unit=nil;self.next_scan=0;self.next_read=0
-        self.last_state='foot';self.failed=false
+        self.world=nil;self.context=nil;self.unit=nil;self.next_scan=0;self.failed=false
     end
     self:reset()
     local function find_unit(world,pos)
@@ -237,11 +236,8 @@ function AvatarState.new(E)
             return 'foot'
         end
         if self.world~=world or self.context~=context then
-            self.world=world;self.context=context;self.unit=nil;self.next_scan=0;self.next_read=0;self.last_state='foot'
+            self.world=world;self.context=context;self.unit=nil;self.next_scan=0
         end
-        -- Throttle animation state machine polling to 10 Hz instead of hud_hz (60-120 Hz).
-        if clock<self.next_read then return self.last_state end
-        self.next_read=clock+.10
         local u=self.unit
         if u then
             if Core.call(U.alive,u)==false then
@@ -260,15 +256,13 @@ function AvatarState.new(E)
             u=find_unit(world,pos)
             self.unit=u
         end
-        if not u then self.last_state='foot';return 'foot' end
+        if not u then return 'foot' end
         local ok,l9,l14=pcall(read_anim_layers,U.animation_get_state,u)
-        if not ok then self.failed=true;self.last_state='foot';return 'foot' end
-        local res='foot'
-        if l14==17 or l9==299 then res='hellpod'
-        elseif MECH[l14] then res='mech'
-        elseif EMPLACEMENT[l14] then res='emplacement' end
-        self.last_state=res
-        return res
+        if not ok then self.failed=true;return 'foot' end
+        if l14==17 or l9==299 then return 'hellpod' end
+        if MECH[l14] then return 'mech' end
+        if EMPLACEMENT[l14] then return 'emplacement' end
+        return 'foot'
     end
     return self
 end

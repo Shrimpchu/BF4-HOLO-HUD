@@ -2,7 +2,7 @@
 -- Fixed primitive slots let MDL3 update positions without rebuilding canvases.
 -- Hot draw paths reuse module-level buffers and inline frame-invariant projection math
 -- to minimize Lua GC churn and native triangle submission overhead.
-local Render={width=204,height=88,MAIN_BUDGET=2200,MAIN_STATIC_BUDGET=1600,MODE_BUDGET=900,RELOAD_BUDGET=720}
+local Render={width=204,height=88,MAIN_BUDGET=2200,MAIN_STATIC_BUDGET=1600,MODE_BUDGET=900,RELOAD_BUDGET=900}
 local W=Render.width
 local HALF_H=44
 -- The clock starts on the first drawable frame of a life. A temporary loss
@@ -149,17 +149,17 @@ local function emit_tri(x1,y1,x2,y2,x3,y3,ink)
     local r2=W-x2; local p2=1/(1+proj_k*r2)
     local r3=W-x3; local p3=1/(1+proj_k*r3)
     RS.tri_fn(cur_canvas,
-        RS.bx_off-r1*p1*x_scale, RS.by_off+(y1-HALF_H)*p1*y_scale,
-        RS.bx_off-r2*p2*x_scale, RS.by_off+(y2-HALF_H)*p2*y_scale,
-        RS.bx_off-r3*p3*x_scale, RS.by_off+(y3-HALF_H)*p3*y_scale,
+        base_x+(proj_w-r1*p1)*x_scale, RS.by_off+(y1-HALF_H)*p1*y_scale,
+        base_x+(proj_w-r2*p2)*x_scale, RS.by_off+(y2-HALF_H)*p2*y_scale,
+        base_x+(proj_w-r3*p3)*x_scale, RS.by_off+(y3-HALF_H)*p3*y_scale,
         ink)
     cur_used=cur_used+1
 end
 local function draw_box(x,y,w,h,ink)
     local rL=W-x; local pL=1/(1+proj_k*rL)
     local rR=W-(x+w); local pR=1/(1+proj_k*rR)
-    local sxL=RS.bx_off-rL*pL*x_scale
-    local sxR=RS.bx_off-rR*pR*x_scale
+    local sxL=base_x+(proj_w-rL*pL)*x_scale
+    local sxR=base_x+(proj_w-rR*pR)*x_scale
     local dyT=y-HALF_H; local dyB=y+h-HALF_H
     local syLT=RS.by_off+dyT*pL*y_scale; local syLB=RS.by_off+dyB*pL*y_scale
     local syRT=RS.by_off+dyT*pR*y_scale; local syRB=RS.by_off+dyB*pR*y_scale
@@ -405,8 +405,8 @@ function Render.draw(canvas,v,pose,scale,opacity)
             -- Precompute left/right perspective factors once for all horizontal raster bars.
             local rL=W-1; local pL=1/(1+proj_k*rL)
             local rR=W-203; local pR=1/(1+proj_k*rR)
-            local sxL=RS.bx_off-rL*pL*x_scale
-            local sxR=RS.bx_off-rR*pR*x_scale
+            local sxL=base_x+(proj_w-rL*pL)*x_scale
+            local sxR=base_x+(proj_w-rR*pR)*x_scale
             local pyL=pL*y_scale; local pyR=pR*y_scale
             local by=RS.by_off; local fn=RS.tri_fn
             local step_y=84/raster_n

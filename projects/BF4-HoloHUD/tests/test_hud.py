@@ -309,9 +309,9 @@ class HudTests(unittest.TestCase):
             v=self.api.core.snapshot(self.table('player(2)'),None);self.api.core.alerts(v,t)
             pose=self.table('{x=0,y=0,depth=.15}')
             self.api.render.draw(self.lua.globals().canvas,v,pose,1,1)
-            self.api.render.draw_mode(self.lua.globals().textcanvas,v,pose,1,1)
-            counts.append((len(self.lua.globals().ops),len(self.lua.globals().mode_ops)))
-            visible=[o for o in self.lua.globals().mode_ops.values() if o[10]>0]
+            self.api.render.draw_reload(self.lua.globals().reloadcanvas,v,pose,1,1)
+            counts.append(len(self.lua.globals().ops))
+            visible=[o for o in self.lua.globals().reload_ops.values() if o[10]>0]
             self.assertEqual(bool(visible),t!=.5)
             if visible: self.assertTrue(all(o[7]==246 for o in visible))
         self.assertEqual(len(set(counts)),1)
@@ -333,9 +333,9 @@ class HudTests(unittest.TestCase):
             self.api.core.alerts(v,t)
             expected=math.floor(240*(.5+.5*math.cos(2*math.pi*t)))
             self.api.render.draw(self.lua.globals().canvas,v,pose,1,1)
-            self.api.render.draw_mode(self.lua.globals().textcanvas,v,pose,1,1)
+            self.api.render.draw_reload(self.lua.globals().reloadcanvas,v,pose,1,1)
             red=[o[10] for o in self.lua.globals().ops.values() if o[7]==246 and o[10]>0]
-            hints=[o[10] for o in self.lua.globals().mode_ops.values() if o[7]==246 and o[10]>0]
+            hints=[o[10] for o in self.lua.globals().reload_ops.values() if o[7]==246 and o[10]>0]
             if expected:
                 self.assertTrue(red);self.assertTrue(hints)
                 self.assertEqual(set(red),{expected});self.assertEqual(set(hints),{expected})
@@ -440,10 +440,10 @@ class HudTests(unittest.TestCase):
             v=self.api.core.snapshot(self.table('player()'),None);v.mode=self.table(expr)
             pose=self.table('{x=0,y=0,depth=.15}')
             self.api.render.draw(self.lua.globals().canvas,v,pose,1,1)
-            ops=self.lua.globals().ops;counts.append(len(ops))
-            # Last 8 triangles are the reload key frame; preceding 12 form the brackets.
-            brackets=[ops[i] for i in range(len(ops)-19,len(ops)-7)]
-            self.assertEqual(any(o[10]>0 for o in brackets),expr!='nil')
+            ops=list(self.lua.globals().ops.values());counts.append(len(ops))
+            # Projected brackets sit inside y in [36, 53] with alpha 240 (slash has alpha 180).
+            brackets=[o for o in ops if o[10]==240 and min(o[1],o[3],o[5])>75 and min(o[2],o[4],o[6])>=36 and max(o[2],o[4],o[6])<=53]
+            self.assertEqual(len(brackets)==12,expr!='nil')
         self.assertEqual(len(set(counts)),1)
     def test_three_second_mode_transition_fades_both_text_and_brackets(self):
         clock=self.api.core.mode_clock();f=self.table("{kind='fire',value=1}");e=self.table("{kind='rpm',value=750}")

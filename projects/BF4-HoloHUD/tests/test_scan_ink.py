@@ -62,14 +62,15 @@ class ScanInkTests(unittest.TestCase):
         self.view.grenades,self.view.stims=88,88
         self.lua.globals().r,self.lua.globals().p,self.lua.globals().v=self.api.render,self.pose,self.view
         self.lua.execute("""
-        local canvas={begin=function(c)c.n=0 end,triangle=function(c)c.n=c.n+1 end,finish=function()end,clear=function(c)c.n=0 end}
+        local function mk() return {n=0,begin=function(c)c.n=0 end,triangle=function(c)c.n=c.n+1 end,finish=function()end,clear=function(c)c.n=0 end} end
+        local c_main,c_mode,c_rel=mk(),mk(),mk()
         for _,label in ipairs({'集束炸弹','高爆反坦','半自动','8888 RPM'}) do
             v.mode={kind='ammo',label=label}
             for i=0,176 do
                 p.crt_phase=i/176
-                r.draw_mode(canvas,v,p,1,1);assert(canvas.n<=r.MODE_BUDGET,canvas.n)
-                r.draw_reload(canvas,v,p,1,1);assert(canvas.n<=r.RELOAD_BUDGET,canvas.n)
-                if label=='半自动' then r.draw(canvas,v,p,1,1);assert(canvas.n<=r.MAIN_BUDGET,canvas.n) end
+                r.draw_mode(c_mode,v,p,1,1);assert(c_mode.n<=r.MODE_BUDGET,c_mode.n)
+                r.draw_reload(c_rel,v,p,1,1);assert(c_rel.n<=r.RELOAD_BUDGET,c_rel.n)
+                if label=='半自动' then r.draw(c_main,v,p,1,1);assert(c_main.n<=r.MAIN_BUDGET,c_main.n) end
             end
         end
         """)
