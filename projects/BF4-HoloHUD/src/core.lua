@@ -177,28 +177,32 @@ function Core.backpack_reserve(v,p,packs)
     end
 end
 
+local reticle_out={x=0,y=0}
 function Core.reticle(aim,screen)
     local s=type(aim)=='table' and aim.screen
     local factor=screen.pixel_h and screen.pixel_h/screen.h or screen.scale or 1
     if type(s)=='table' and Core.number(s.x) and Core.number(s.y) and factor>0 then
-        return {x=s.x/factor,y=s.y/factor}
+        reticle_out.x,reticle_out.y=s.x/factor,s.y/factor
+        return reticle_out
     end
-    return {x=screen.w/2,y=screen.h/2}
+    reticle_out.x,reticle_out.y=screen.w/2,screen.h/2
+    return reticle_out
 end
 
 Core.hud_options={
-    {key='scale',label='HUD 大小倍率',default=1,min=.5,max=2,step=.05},
-    {key='offset_x',label='腰侧水平偏移（右为正）',default=180,min=-500,max=500,step=5},
-    {key='offset_y',label='腰侧垂直偏移（下为正）',default=-110,min=-500,max=500,step=5},
-    {key='aim_offset_x',label='瞄准水平偏移（右为正）',default=110,min=-500,max=500,step=5},
-    {key='aim_offset_y',label='瞄准垂直偏移（下为正）',default=55,min=-500,max=500,step=5},
-    {key='hud_hz',label='HUD 绘制频率（Hz）',default=30,min=10,max=120,step=5},
-    {key='data_hz',label='数据更新频率（Hz）',default=10,min=1,max=60,step=1},
-    {key='follow_motion',label='动态跟随角色',default=true},
-    {key='scan_enabled',label='文字扫描',default=true},
-    {key='scan_speed',label='文字扫描速度（倍率）',default=1,min=.25,max=4,step=.25},
-    {key='raster_enabled',label='背景横纹',default=true},
-    {key='raster_count',label='背景横纹数量',default=21,min=1,max=40,step=1},
+    {key='hud_enabled',id='bf4.holo-hud.hud_enabled',label='启用 HUD（性能测试开关）',default=true},
+    {key='scale',id='bf4.holo-hud.scale',label='HUD 大小倍率',default=1,min=.5,max=2,step=.05},
+    {key='offset_x',id='bf4.holo-hud.offset_x',label='腰侧水平偏移（右为正）',default=180,min=-500,max=500,step=5},
+    {key='offset_y',id='bf4.holo-hud.offset_y',label='腰侧垂直偏移（下为正）',default=-110,min=-500,max=500,step=5},
+    {key='aim_offset_x',id='bf4.holo-hud.aim_offset_x',label='瞄准水平偏移（右为正）',default=110,min=-500,max=500,step=5},
+    {key='aim_offset_y',id='bf4.holo-hud.aim_offset_y',label='瞄准垂直偏移（下为正）',default=55,min=-500,max=500,step=5},
+    {key='hud_hz',id='bf4.holo-hud.hud_hz',label='HUD 绘制频率（Hz）',default=30,min=10,max=120,step=5},
+    {key='data_hz',id='bf4.holo-hud.data_hz',label='数据更新频率（Hz）',default=10,min=1,max=60,step=1},
+    {key='follow_motion',id='bf4.holo-hud.follow_motion',label='动态跟随角色',default=true},
+    {key='scan_enabled',id='bf4.holo-hud.scan_enabled',label='文字扫描',default=true},
+    {key='scan_speed',id='bf4.holo-hud.scan_speed',label='文字扫描速度（倍率）',default=1,min=.25,max=4,step=.25},
+    {key='raster_enabled',id='bf4.holo-hud.raster_enabled',label='背景横纹',default=true},
+    {key='raster_count',id='bf4.holo-hud.raster_count',label='背景横纹数量',default=21,min=1,max=40,step=1},
 }
 function Core.option_value(spec,v)
     if not spec.step then
@@ -219,7 +223,7 @@ function Core.option_menu(config,group)
         if now<self.next_poll then return end
         local complete=true
         for _,s in ipairs(Core.hud_options) do
-            local id='bf4.holo-hud.'..s.key
+            local id=s.id or ('bf4.holo-hud.'..s.key)
             local value=Core.call(api.get,id)
             if value==nil and not self.registered then
                 Core.call(api.register_option,id,{type=s.step and 'slider' or 'toggle',label=s.label,

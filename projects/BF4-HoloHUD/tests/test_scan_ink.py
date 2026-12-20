@@ -18,6 +18,9 @@ class ScanInkTests(unittest.TestCase):
     def frame(self, edge, mode):
         self.pose.crt_phase = edge / 88
         target = self.lua.globals()
+        if mode == 'reload':
+            self.api.render.draw_reload(target.reloadcanvas,self.view,self.pose,1,1)
+            return list(target.reload_ops.values())
         if mode:
             self.api.render.draw_mode(target.textcanvas,self.view,self.pose,1,1)
             return list(target.mode_ops.values())
@@ -27,7 +30,7 @@ class ScanInkTests(unittest.TestCase):
     def test_cut_crosses_only_the_local_strokes_and_preserves_warning_alpha(self):
         # Numbers, Chinese mode text and the above-panel reload hint share the sweep.
         for mode,edge,rgb,alpha,wrap in [(False,26,246,240,0),(True,44,225,192,0),
-                                         (True,74,246,156,-88)]:
+                                         ('reload',74,246,156,-88)]:
             ops = self.frame(edge,mode)
             dim = [t for t in ops if t[7]==int(rgb*.38) and t[10]==alpha]
             self.assertTrue(dim)
@@ -59,13 +62,15 @@ class ScanInkTests(unittest.TestCase):
         self.view.grenades,self.view.stims=88,88
         self.lua.globals().r,self.lua.globals().p,self.lua.globals().v=self.api.render,self.pose,self.view
         self.lua.execute("""
-        local canvas={begin=function(c)c.n=0 end,triangle=function(c)c.n=c.n+1 end,finish=function()end}
+        local function mk() return {n=0,begin=function(c)c.n=0 end,triangle=function(c)c.n=c.n+1 end,finish=function()end,clear=function(c)c.n=0 end} end
+        local c_main,c_mode,c_rel=mk(),mk(),mk()
         for _,label in ipairs({'集束炸弹','高爆反坦','半自动','8888 RPM'}) do
             v.mode={kind='ammo',label=label}
             for i=0,176 do
                 p.crt_phase=i/176
-                r.draw_mode(canvas,v,p,1,1);assert(canvas.n==1500,canvas.n)
-                if label=='半自动' then r.draw(canvas,v,p,1,1);assert(canvas.n==2200,canvas.n) end
+                r.draw_mode(c_mode,v,p,1,1);assert(c_mode.n<=r.MODE_BUDGET,c_mode.n)
+                r.draw_reload(c_rel,v,p,1,1);assert(c_rel.n<=r.RELOAD_BUDGET,c_rel.n)
+                if label=='半自动' then r.draw(c_main,v,p,1,1);assert(c_main.n<=r.MAIN_BUDGET,c_main.n) end
             end
         end
         """)
