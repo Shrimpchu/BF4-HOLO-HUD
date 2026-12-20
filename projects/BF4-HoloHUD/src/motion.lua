@@ -1,35 +1,41 @@
 local Motion={}
 function Motion.new()
-    local self={}
+    local self={prev_pos={x=0,y=0,z=0},out_pose={x=0,y=0,depth=.15}}
     function self:reset()
-        self.x=nil;self.y=nil;self.yaw=0;self.previous=nil;self.phase=0;self.kick=0;self.context=nil
+        self.x=nil;self.y=nil;self.yaw=0;self.has_prev=false;self.phase=0;self.kick=0;self.context=nil
         self.speed=0;self.rounds=nil;self.weapon=nil
     end
     self:reset()
     function self:update(target,position,aim,rounds,key,dt,screen,settings)
         if settings and settings.follow_motion==false then
             if self.context~=key then self:reset();self.context=key end
-            self.speed=0;self.kick=0;self.yaw=0;self.rounds=rounds;self.weapon=settings.weapon;self.previous=nil
+            self.speed=0;self.kick=0;self.yaw=0;self.rounds=rounds;self.weapon=settings.weapon;self.has_prev=false
             local scale=settings.scale or 1
             local tx=(target and target.x or screen.w/2)+(settings.offset_x or 180)
             local ty=(target and target.y or screen.h/2)+(settings.offset_y or -110)
             tx=Core.clamp(tx,24,math.max(24,screen.w-Render.width*scale-24))
             ty=Core.clamp(ty,24+25*scale,math.max(24+25*scale,screen.h-Render.height*scale-24))
             self.x,self.y=tx,ty
-            return {x=tx,y=ty,depth=.15},true
+            local out=self.out_pose;out.x,out.y,out.depth=tx,ty,.15
+            return out,true
         end
         if not target and not aim then self:reset();return nil,false end
         dt=Core.clamp(Core.number(dt) and dt or 1/60,0,.1)
         if self.context~=key then self:reset();self.context=key end
         local speed=0
-        if position and self.previous and dt>0 then
-            local dx,dy=position.x-self.previous.x,position.y-self.previous.y
+        if position and self.has_prev and dt>0 then
+            local dx,dy=position.x-self.prev_pos.x,position.y-self.prev_pos.y
             speed=math.sqrt(dx*dx+dy*dy)/dt
             if dx*dx+dy*dy>math.max(2.5,25*dt)^2 then
                 self.x=nil;self.y=nil;self.speed=0;speed=0 -- teleport/reinforcement
             end
         end
-        if position then self.previous={x=position.x,y=position.y,z=position.z} else self.previous=nil end
+        if position then
+            self.prev_pos.x,self.prev_pos.y,self.prev_pos.z=position.x,position.y,position.z
+            self.has_prev=true
+        else
+            self.has_prev=false
+        end
         -- Cached movement arrives in steps. Filter the sway speed independently of the anchor.
         self.speed=self.speed+(math.min(speed,10)-self.speed)*(1-math.exp(-14*dt))
         local sway=(settings.sway or 1)*(aim and .3 or 1)
@@ -52,21 +58,35 @@ function Motion.new()
         self.x,self.y=tx,ty
         self.yaw=self.yaw+(lag-self.yaw)*(1-math.exp(-10*dt))
         -- Horizontal perspective only. Never roll or shear the vertical sides.
-        return {x=self.x,y=self.y,depth=.15+self.yaw*1.2},target~=nil
+        local out=self.out_pose;out.x,out.y,out.depth=self.x,self.y,.15+self.yaw*1.2
+        return out,target~=nil
     end
     return self
+end
+
+local function read_vec_fields(v) return v.x,v.y,v.z end
+local function read_anim_layers(fn,u)
+    local _,_,_,_,_,_,_,_,_,l9,_,_,_,_,l14=fn(u)
+    return l9,l14
 end
 
 local Projection={}
 function Projection.new(E)
     local HOLD_SECONDS=.18
-    local self={}
+    local self={out_pt={x=0,y=0,at=0}}
     local A,W,U,C=E.Application or {},E.World or {},E.Unit or {},E.Camera or {}
+    local vec_to_el=type(E.Vector3)=='table' and E.Vector3.to_elements or nil
     local function xyz(v)
         if v==nil then return nil end
-        local ok,x,y,z=pcall(function() return v.x,v.y,v.z end)
+        if type(v)=='table' then
+            local x,y,z=v.x,v.y,v.z
+            if Core.number(x) and Core.number(y) and Core.number(z) then return x,y,z end
+        elseif vec_to_el then
+            local ok,x,y,z=pcall(vec_to_el,v)
+            if ok and Core.number(x) and Core.number(y) and Core.number(z) then return x,y,z end
+        end
+        local ok,x,y,z=pcall(read_vec_fields,v)
         if ok and Core.number(x) and Core.number(y) and Core.number(z) then return x,y,z end
-        if type(E.Vector3)=='table' then return Core.call(E.Vector3.to_elements,v) end
     end
     local function position_valid(p)
         return type(p)=='table' and Core.number(p.x) and Core.number(p.y) and Core.number(p.z)
@@ -113,7 +133,7 @@ function Projection.new(E)
         end
         local pos=position_valid(live_position) and live_position or player.position
         if not position_valid(pos) then self.pending=nil;return self:hold(clock,'no-player-position') end
-        local ok,vector=pcall(function() return E.Vector3(pos.x,pos.y,pos.z+.8) end)
+        local ok,vector=pcall(E.Vector3,pos.x,pos.y,pos.z+.8)
         if not ok or not vector then self.pending=nil;return self:hold(clock,'vector-construction-failed') end
         local reference=type(aim)=='table' and aim.camera
         local point,status
@@ -172,18 +192,26 @@ function AvatarState.new(E)
     local MECH={[25]=true,[26]=true}
     local EMPLACEMENT={[21]=true,[22]=true,[23]=true,[27]=true,[86]=true,[87]=true,[88]=true}
     local W,U=E.World or {},E.Unit or {}
+    local vec_to_el=type(E.Vector3)=='table' and E.Vector3.to_elements or nil
     local function xyz(v)
         if v==nil then return nil end
-        local ok,x,y,z=pcall(function() return v.x,v.y,v.z end)
+        if type(v)=='table' then
+            local x,y,z=v.x,v.y,v.z
+            if Core.number(x) and Core.number(y) and Core.number(z) then return x,y,z end
+        elseif vec_to_el then
+            local ok,x,y,z=pcall(vec_to_el,v)
+            if ok and Core.number(x) and Core.number(y) and Core.number(z) then return x,y,z end
+        end
+        local ok,x,y,z=pcall(read_vec_fields,v)
         if ok and Core.number(x) and Core.number(y) and Core.number(z) then return x,y,z end
-        if type(E.Vector3)=='table' then return Core.call(E.Vector3.to_elements,v) end
     end
     local function position_valid(p)
         return type(p)=='table' and Core.number(p.x) and Core.number(p.y) and Core.number(p.z)
     end
     local self={}
     function self:reset()
-        self.world=nil;self.context=nil;self.unit=nil;self.next_scan=0;self.failed=false
+        self.world=nil;self.context=nil;self.unit=nil;self.next_scan=0;self.next_read=0
+        self.last_state='foot';self.failed=false
     end
     self:reset()
     local function find_unit(world,pos)
@@ -209,8 +237,11 @@ function AvatarState.new(E)
             return 'foot'
         end
         if self.world~=world or self.context~=context then
-            self.world=world;self.context=context;self.unit=nil;self.next_scan=0
+            self.world=world;self.context=context;self.unit=nil;self.next_scan=0;self.next_read=0;self.last_state='foot'
         end
+        -- Throttle animation state machine polling to 10 Hz instead of hud_hz (60-120 Hz).
+        if clock<self.next_read then return self.last_state end
+        self.next_read=clock+.10
         local u=self.unit
         if u then
             if Core.call(U.alive,u)==false then
@@ -229,14 +260,15 @@ function AvatarState.new(E)
             u=find_unit(world,pos)
             self.unit=u
         end
-        if not u then return 'foot' end
-        local st={pcall(U.animation_get_state,u)}
-        if not st[1] then self.failed=true;return 'foot' end
-        local l9,l14=st[10],st[15]
-        if l14==17 or l9==299 then return 'hellpod' end
-        if MECH[l14] then return 'mech' end
-        if EMPLACEMENT[l14] then return 'emplacement' end
-        return 'foot'
+        if not u then self.last_state='foot';return 'foot' end
+        local ok,l9,l14=pcall(read_anim_layers,U.animation_get_state,u)
+        if not ok then self.failed=true;self.last_state='foot';return 'foot' end
+        local res='foot'
+        if l14==17 or l9==299 then res='hellpod'
+        elseif MECH[l14] then res='mech'
+        elseif EMPLACEMENT[l14] then res='emplacement' end
+        self.last_state=res
+        return res
     end
     return self
 end

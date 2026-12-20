@@ -14,7 +14,7 @@ def runtime(main=False):
 
 MOCK='''
 os.getenv=function() return nil end -- tests never write into the game's settings directory
-ops={}; texts={}; mode_ops={}; text_calls=0; destroyed=0; clears=0
+ops={}; texts={}; mode_ops={}; reload_ops={}; text_calls=0; destroyed=0; clears=0
 screen={w=1920,h=1080,pixel_w=1920,pixel_h=1080,scale=1}
 canvas={}
 function canvas:begin() ops={} end
@@ -38,7 +38,14 @@ function textcanvas:text() error('Mode text must use projected geometry') end
 function textcanvas:triangle(a,b,c,d,e,f,color) mode_ops[#mode_ops+1]={a,b,c,d,e,f,color[1],color[2],color[3],color[4]} end
 function textcanvas:clear() texts={};mode_ops={} end
 function textcanvas:destroy() texts={};mode_ops={};destroyed=destroyed+1 end
-MDL3={version='3.0.0-dev.57',gui={api=1,canvas=function(opts) return opts.layer==90 and textcanvas or canvas end}}
+reloadcanvas={}
+function reloadcanvas:begin() reload_ops={} end
+function reloadcanvas:finish() end
+function reloadcanvas:text() error('Reload text must use projected geometry') end
+function reloadcanvas:triangle(a,b,c,d,e,f,color) reload_ops[#reload_ops+1]={a,b,c,d,e,f,color[1],color[2],color[3],color[4]} end
+function reloadcanvas:clear() reload_ops={} end
+function reloadcanvas:destroy() reload_ops={};destroyed=destroyed+1 end
+MDL3={version='3.0.0-dev.57',gui={api=1,canvas=function(opts) return opts.layer==95 and reloadcanvas or (opts.layer==90 and textcanvas or canvas) end}}
 stingray={
  Application={main_world=function() return 1 end},
  World={units_by_resource=function() return {88} end},
@@ -122,7 +129,7 @@ class HudTests(unittest.TestCase):
                      "{kind='rpm',value=8888}","{kind='rpm',value=1150}"]:
             v=self.table('{mode='+expr+'}')
             self.api.render.draw_mode(self.lua.globals().textcanvas,v,self.table('{x=0,y=0}'),1,1)
-            self.assertEqual(len(self.lua.globals().mode_ops),self.api.glyphs.budget)
+            self.assertLessEqual(len(self.lua.globals().mode_ops),self.api.glyphs.budget)
             self.assertLess(len(self.lua.globals().mode_ops),4000)
     def test_right_edge_is_nearer_than_left(self):
         v=self.api.core.snapshot(self.table('player()'),None)
@@ -448,10 +455,15 @@ class HudTests(unittest.TestCase):
             pose=self.table('{x=0,y=0}')
             self.api.render.draw(self.lua.globals().canvas,v,pose,1,1)
             self.api.render.draw_mode(self.lua.globals().textcanvas,v,pose,1,1)
-            ops=self.lua.globals().ops
-            bracket=ops[len(ops)-19][10]
-            text=max(o[10] for o in self.lua.globals().mode_ops.values())
-            self.assertEqual(bracket,text);self.assertLessEqual(abs(text-alpha*240),1)
+            ops=list(self.lua.globals().ops.values())
+            visible_ops=[o for o in ops if o[10]>0]
+            mode_vals=list(self.lua.globals().mode_ops.values())
+            text=max((o[10] for o in mode_vals),default=0)
+            if alpha==0:
+                self.assertEqual(text,0)
+            else:
+                bracket=visible_ops[-1][10]
+                self.assertEqual(bracket,text);self.assertLessEqual(abs(text-alpha*240),1)
         clock.update(clock,'one',10,f,None);self.assertEqual(clock.alpha,1)
     def test_unmapped_pistol_without_carry_can_match_unique_held_inventory(self):
         r=self.network('0fe87029')

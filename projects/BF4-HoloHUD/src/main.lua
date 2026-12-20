@@ -1,10 +1,10 @@
 local Mod={name='BF4 Holo HUD',version='release1.1',author='Local',
     description='MDL3 dev.57 / GUI API 1 / HD2 Data Hub 0.6.6. Perspective HUD.'}
 local active=false
-local canvas,mode_canvas,provider,reader,projection,motion,avatar_state,clockwork,pov
+local canvas,mode_canvas,reload_canvas,provider,reader,projection,motion,avatar_state,clockwork,pov
 local clock,frame_elapsed,next_data,next_log,next_build,next_diagnostic=0,0,0,0,0,0
-local last_draw_clock
-local tube={}
+local last_draw_clock,hud_off_cleared
+local tube,center_target={},{x=0,y=0}
 local sample_world, missing_since, using_fallback, waist_restored_at
 local visibility_state, visibility_logged
 local AMMO_GRACE=.30
@@ -58,10 +58,18 @@ local function release_rate()
     if rate_hub then Core.call(rate_hub.set_rate,'backpacks',nil,OWNER) end
     rate_hub=nil;rate_hz=nil
 end
+local function clear_all()
+    if canvas then Core.call(canvas.clear,canvas) end
+    if mode_canvas then Core.call(mode_canvas.clear,mode_canvas) end
+    if reload_canvas then Core.call(reload_canvas.clear,reload_canvas) end
+    Render.reset_cache()
+end
 local function drop_canvas()
     if canvas then Core.call(canvas.destroy,canvas) end
     if mode_canvas then Core.call(mode_canvas.destroy,mode_canvas) end
-    canvas=nil;mode_canvas=nil;provider=nil
+    if reload_canvas then Core.call(reload_canvas.destroy,reload_canvas) end
+    canvas=nil;mode_canvas=nil;reload_canvas=nil;provider=nil
+    Render.reset_cache()
 end
 local function reset_context()
     last_context=nil;last_detail=nil;current_player=nil;current_aim=nil;current_view=nil
@@ -75,8 +83,7 @@ local function reset_context()
 end
 local function hide(reason)
     if reason=='AVATAR DEAD' then tube.avatar=nil end
-    if canvas then Core.call(canvas.clear,canvas) end
-    if mode_canvas then Core.call(mode_canvas.clear,mode_canvas) end
+    clear_all()
     reset_context();visibility('HIDDEN',reason)
 end
 local function suspend(reason)
@@ -84,8 +91,7 @@ local function suspend(reason)
     if projection then projection:forget_anchor() end
     using_fallback=false;waist_restored_at=nil
     if motion then motion:reset() end
-    if canvas then Core.call(canvas.clear,canvas) end
-    if mode_canvas then Core.call(mode_canvas.clear,mode_canvas) end
+    clear_all()
     visibility('HIDDEN',reason)
 end
 local function gui()
@@ -98,6 +104,7 @@ local function gui()
 end
 local function settings(ctx)
     local old_rate=config.data_hz
+    local old_enabled=config.hud_enabled
     local saved=ctx and ctx.settings
     if type(saved)=='table' then
         if not option_menu.registered then
@@ -113,6 +120,9 @@ local function settings(ctx)
     end
     option_menu:update(clock)
     if config.data_hz~=old_rate then next_data=clock end
+    if config.hud_enabled~=old_enabled and config.hud_enabled~=false then
+        hud_off_cleared=false;next_data=clock;frame_elapsed=1/config.hud_hz
+    end
 end
 local function hub()
     local D=rawget(_G,'HD2Data')
@@ -174,15 +184,19 @@ local function draw(D,dt)
     if api~=provider then drop_canvas() end
     if not api then log('REQUIRES MDL3 dev.57 GUI api 1');return end
     if not canvas then
-        canvas=api.canvas({layer=70,units='reference'});mode_canvas=api.canvas({layer=90,units='reference'});provider=api
+        canvas=api.canvas({layer=70,units='reference'})
+        mode_canvas=api.canvas({layer=90,units='reference'})
+        reload_canvas=api.canvas({layer=95,units='reference'})
+        provider=api
+        Render.reset_cache()
     end
     local E=rawget(_G,'stingray') or rawget(_G,'s3d') or {}
     if Core.call(E.Window and E.Window.show_cursor)==true then
         projection:forget_anchor();using_fallback=false;waist_restored_at=nil
-        canvas:clear();mode_canvas:clear();visibility('MENU');return
+        clear_all();visibility('MENU');return
     end
     local p,aim,view=current_player,current_aim,current_view
-    if not view or not p or p.alive==false or p.life=='dead' then canvas:clear();mode_canvas:clear();return end
+    if not view or not p or p.alive==false or p.life=='dead' then clear_all();return end
     local current_world=world()
     if current_world~=sample_world then
         next_data=clock;hide('WORLD CHANGED');return
@@ -220,12 +234,14 @@ local function draw(D,dt)
     if config.follow_motion==false then
         projection:forget_anchor();using_fallback=false;waist_restored_at=nil
         screen_anchor=false
-        target={x=screen.w/2,y=screen.h/2}
+        center_target.x,center_target.y=screen.w/2,screen.h/2
+        target=center_target
     elseif screen_anchor then
         projection:forget_anchor();using_fallback=false;waist_restored_at=nil
         if first_person then
             -- POV relocates the camera after the game's aim snapshot; its reticle is screen-centred.
-            target={x=screen.w/2,y=screen.h/2}
+            center_target.x,center_target.y=screen.w/2,screen.h/2
+            target=center_target
         else target=Core.reticle(aim,screen) end
     else
         if not current_world then hide('WORLD UNAVAILABLE');return end
@@ -239,28 +255,52 @@ local function draw(D,dt)
                 using_fallback=false;waist_restored_at=nil
             else
                 screen_anchor=true
-                target={x=screen.w/2,y=screen.h/2}
+                center_target.x,center_target.y=screen.w/2,screen.h/2
+                target=center_target
             end
         end
     end
     config.weapon=w.entity
     local pose=motion:update(target,position,screen_anchor,view.heat and nil or view.rounds,last_context,dt,screen,config)
-    if not pose then canvas:clear();mode_canvas:clear();visibility('HIDDEN','ROLE ANCHOR '..tostring(status));return end
+    if not pose then clear_all();visibility('HIDDEN','ROLE ANCHOR '..tostring(status));return end
     if status and config.diagnostics==1 then log('HOLD ROLE ANCHOR; '..status) end
     if rawget(_G,'HD2Data')~=D or Core.call(D.ready)~=true then hide('HUB CHANGED');return end
     Render.crt(tube,pose,clock,last_context,current_world,config)
     Render.draw(canvas,view,pose,config.scale,config.opacity)
     Render.draw_mode(mode_canvas,view,pose,config.scale,config.opacity)
+    Render.draw_reload(reload_canvas,view,pose,config.scale,config.opacity)
     if using_fallback then visibility('FALLBACK',status)
     elseif missing_since then visibility('HOLD','AMMO SNAPSHOT')
     else visibility('VISIBLE') end
+end
+local function update_step()
+    if config.hud_enabled==false then
+        if not hud_off_cleared then
+            release_rate()
+            clear_all()
+            visibility('HIDDEN','HUD DISABLED')
+            hud_off_cleared=true
+        end
+        return
+    end
+    hud_off_cleared=false
+    local D=hub();if not D then return end
+    -- Never burst to catch up after stalls: at most one sample and one draw per game frame.
+    if clock+1e-6>=next_data then next_data=clock+1/config.data_hz;sample(D) end
+    if frame_elapsed+1e-6>=1/config.hud_hz then
+        local elapsed=last_draw_clock and clock-last_draw_clock or frame_elapsed
+        last_draw_clock=clock
+        frame_elapsed=math.max(0,frame_elapsed-1/config.hud_hz)
+        if frame_elapsed>=1/config.hud_hz then frame_elapsed=frame_elapsed%(1/config.hud_hz) end
+        draw(D,elapsed)
+    end
 end
 function Mod.on_enable(ctx)
     for _,s in ipairs(Core.hud_options) do config[s.key]=s.default end
     option_menu=Core.option_menu(config,OWNER)
     tube={}
     release_rate();drop_canvas();reset_context();clock=0;last_status=nil;last_hub=nil;cached_build=nil
-    next_data=0;next_build=0;next_diagnostic=0;next_log=0;last_draw_clock=nil
+    next_data=0;next_build=0;next_diagnostic=0;next_log=0;last_draw_clock=nil;hud_off_cleared=false
     visibility_state=nil;visibility_logged={}
     local E=rawget(_G,'stingray') or rawget(_G,'s3d') or {}
     reader=Modes.new(E);projection=Projection.new(E);motion=Motion.new();avatar_state=AvatarState.new(E);clockwork=Core.mode_clock();pov=Core.pov_tracker()
@@ -271,18 +311,7 @@ function Mod.on_update(ctx,dt)
     if not active then return end
     dt=Core.number(dt) and math.max(0,dt) or 1/60
     clock=clock+dt;frame_elapsed=frame_elapsed+dt;settings(nil)
-    local ok,err=pcall(function()
-        local D=hub();if not D then return end
-        -- Never burst to catch up after stalls: at most one sample and one draw per game frame.
-        if clock+1e-6>=next_data then next_data=clock+1/config.data_hz;sample(D) end
-        if frame_elapsed+1e-6>=1/config.hud_hz then
-            local elapsed=last_draw_clock and clock-last_draw_clock or frame_elapsed
-            last_draw_clock=clock
-            frame_elapsed=math.max(0,frame_elapsed-1/config.hud_hz)
-            if frame_elapsed>=1/config.hud_hz then frame_elapsed=frame_elapsed%(1/config.hud_hz) end
-            draw(D,elapsed)
-        end
-    end)
+    local ok,err=pcall(update_step)
     if not ok then drop_canvas();reset_context();visibility('HIDDEN','ERROR '..tostring(err)) end
 end
 function Mod.on_disable()
